@@ -160,6 +160,11 @@ class Empresa(db.Model):
     inscricao_municipal = db.Column(db.String(30))
     email = db.Column(db.String(120))
     telefone = db.Column(db.String(30))
+    endereco = db.Column(db.String(200))  # logradouro (rua, avenida…)
+    numero = db.Column(db.String(20))
+    bairro = db.Column(db.String(100))
+    cidade = db.Column(db.String(100))
+    cep = db.Column(db.String(9))  # 00000-000
     regime_id = db.Column(db.Integer, db.ForeignKey("regime_tributario.id"))  # vazio = tributação em branco
     grupo_id = db.Column(db.Integer, db.ForeignKey("grupo_economico.id"), index=True)
     observacoes = db.Column(db.Text)

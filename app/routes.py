@@ -170,7 +170,8 @@ def empresas_exportar():
     cab = ["Código", "Razão social", "Nome fantasia", "CNPJ", "Grupo econômico", "Tributação"]
     for m in modulos:
         cab += [f"Resp. {m.nome}", m.rotulo_controle, f"Situação ({m.nome})"]
-    cab += [f"Distribuição de lucros {ano} (R$)", "Ativa", "Observações"]
+    cab += [f"Distribuição de lucros {ano} (R$)", "Ativa", "Observações", "Endereço", "Número", "Bairro", "Cidade", "CEP"]
+    col_dist, col_obs = cab.index(f"Distribuição de lucros {ano} (R$)") + 1, cab.index("Observações") + 1
     ws.append(cab)
     for c in ws[1]:
         c.font = Font(bold=True)
@@ -184,11 +185,12 @@ def empresas_exportar():
             linha += [c.responsavel.nome if c and c.responsavel else None,
                       c.concluido_ate.strftime("%m/%Y") if c and c.concluido_ate else None,
                       c.situacao_rotulo if c and c.situacao else None]
-        linha += [distribuido.get(e.id), "Sim" if e.ativo else "Não", e.observacoes]
+        linha += [distribuido.get(e.id), "Sim" if e.ativo else "Não", e.observacoes,
+                  e.endereco, e.numero, e.bairro, e.cidade, e.cep]
         ws.append(linha)
-        ws.cell(ws.max_row, len(cab) - 2).number_format = "#,##0.00"
-        ws.cell(ws.max_row, len(cab)).alignment = Alignment(wrap_text=True, vertical="top")
-    larguras = [9, 45, 30, 20, 20, 20] + [18, 16, 16] * len(modulos) + [18, 8, 50]
+        ws.cell(ws.max_row, col_dist).number_format = "#,##0.00"
+        ws.cell(ws.max_row, col_obs).alignment = Alignment(wrap_text=True, vertical="top")
+    larguras = [9, 45, 30, 20, 20, 20] + [18, 16, 16] * len(modulos) + [18, 8, 50, 40, 9, 25, 25, 11]
     from openpyxl.utils import get_column_letter
     for i, largura in enumerate(larguras, start=1):
         ws.column_dimensions[get_column_letter(i)].width = largura
@@ -225,6 +227,14 @@ def _form_empresa(empresa):
     empresa.inscricao_municipal = f.get("inscricao_municipal", "").strip() or None
     empresa.email = f.get("email", "").strip() or None
     empresa.telefone = f.get("telefone", "").strip() or None
+    empresa.endereco = f.get("endereco", "").strip() or None
+    empresa.numero = f.get("numero", "").strip() or None
+    empresa.bairro = f.get("bairro", "").strip() or None
+    empresa.cidade = f.get("cidade", "").strip() or None
+    cep = re.sub(r"\D", "", f.get("cep", ""))
+    if cep and len(cep) != 8:
+        erros.append("CEP inválido: use 8 números (00000-000).")
+    empresa.cep = f"{cep[:5]}-{cep[5:]}" if len(cep) == 8 else (f.get("cep", "").strip()[:9] or None)
     empresa.regime = regime
     empresa.observacoes = f.get("observacoes", "").strip() or None
     empresa.grupo = GrupoEconomico.obter(f.get("grupo"))
