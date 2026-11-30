@@ -170,7 +170,8 @@ def empresas_exportar():
     cab = ["Código", "Razão social", "Nome fantasia", "CNPJ", "Grupo econômico", "Tributação"]
     for m in modulos:
         cab += [f"Resp. {m.nome}", m.rotulo_controle, f"Situação ({m.nome})"]
-    cab += [f"Distribuição de lucros {ano} (R$)", "Ativa", "Observações", "Endereço", "Número", "Bairro", "Cidade", "CEP"]
+    cab += [f"Distribuição de lucros {ano} (R$)", "Ativa", "Observações", "Endereço", "Número", "Complemento", "Bairro", "Cidade",
+            "CEP", "Inscrição estadual", "Inscrição municipal", "E-mail", "Telefone"]
     col_dist, col_obs = cab.index(f"Distribuição de lucros {ano} (R$)") + 1, cab.index("Observações") + 1
     ws.append(cab)
     for c in ws[1]:
@@ -186,11 +187,12 @@ def empresas_exportar():
                       c.concluido_ate.strftime("%m/%Y") if c and c.concluido_ate else None,
                       c.situacao_rotulo if c and c.situacao else None]
         linha += [distribuido.get(e.id), "Sim" if e.ativo else "Não", e.observacoes,
-                  e.endereco, e.numero, e.bairro, e.cidade, e.cep]
+                  e.endereco, e.numero, e.complemento, e.bairro, e.cidade, e.cep, e.inscricao_estadual,
+                  e.inscricao_municipal, e.email, e.telefone]
         ws.append(linha)
         ws.cell(ws.max_row, col_dist).number_format = "#,##0.00"
         ws.cell(ws.max_row, col_obs).alignment = Alignment(wrap_text=True, vertical="top")
-    larguras = [9, 45, 30, 20, 20, 20] + [18, 16, 16] * len(modulos) + [18, 8, 50, 40, 9, 25, 25, 11]
+    larguras = [9, 45, 30, 20, 20, 20] + [18, 16, 16] * len(modulos) + [18, 8, 50, 40, 9, 20, 25, 25, 11, 18, 18, 30, 30]
     from openpyxl.utils import get_column_letter
     for i, largura in enumerate(larguras, start=1):
         ws.column_dimensions[get_column_letter(i)].width = largura
@@ -229,6 +231,7 @@ def _form_empresa(empresa):
     empresa.telefone = f.get("telefone", "").strip() or None
     empresa.endereco = f.get("endereco", "").strip() or None
     empresa.numero = f.get("numero", "").strip() or None
+    empresa.complemento = f.get("complemento", "").strip() or None
     empresa.bairro = f.get("bairro", "").strip() or None
     empresa.cidade = f.get("cidade", "").strip() or None
     cep = re.sub(r"\D", "", f.get("cep", ""))
@@ -715,6 +718,71 @@ def importar_confirmar(token):
     elif previa.ausentes:
         partes.append(f"{len(previa.ausentes)} que não estavam na planilha mantida(s) ativa(s)")
     flash("Importação concluída: " + ", ".join(partes) + ".", "success")
+    return redirect(url_for("main.empresas_lista"))
+
+
+# ---------------------------------------------------------------- atualizar dados cadastrais (planilha)
+
+def _previa_dados_cadastrais(caminho):
+    from . import dados_cadastrais
+    with open(caminho, "rb") as f:
+        linhas, mapa = dados_cadastrais.ler(f.read(), os.path.splitext(caminho)[1])
+    return dados_cadastrais.analisar(linhas, mapa) if linhas else None
+
+
+@bp.route("/importar/dados-cadastrais", methods=["GET", "POST"])
+def dados_cadastrais():
+    """Envio da planilha (ex.: exportação do sistema contábil) para atualizar o cadastro dos clientes."""
+    if request.method == "POST":
+        arquivo = request.files.get("arquivo")
+        extensao = os.path.splitext(arquivo.filename or "")[1].lower() if arquivo else ""
+        if extensao not in importacao.EXTENSOES:
+            flash("Envie uma planilha .xls, .xlsx ou .csv.", "danger")
+        else:
+            _limpar_importacoes_antigas()
+            token = secrets.token_hex(16) + extensao
+            arquivo.save(os.path.join(_pasta_importacoes(), token))
+            return redirect(url_for("main.dados_cadastrais_previa", token=token))
+    from .dados_cadastrais import ROTULOS_GRUPOS
+    return render_template("importar/dados_envio.html", grupos=ROTULOS_GRUPOS)
+
+
+@bp.route("/importar/dados-cadastrais/<token>")
+def dados_cadastrais_previa(token):
+    from .dados_cadastrais import CAMPOS, ROTULOS_GRUPOS
+    caminho = _arquivo_importacao(token)
+    if caminho is None:
+        return redirect(url_for("main.dados_cadastrais"))
+    try:
+        previa = _previa_dados_cadastrais(caminho)
+    except Exception:
+        current_app.logger.exception("Falha ao ler planilha de dados cadastrais")
+        flash("Não foi possível ler a planilha. Confira se o arquivo abre no Excel.", "danger")
+        return redirect(url_for("main.dados_cadastrais"))
+    if previa is None:
+        flash("Não encontrei a coluna CNPJ (e as colunas de endereço, inscrição, e-mail ou telefone) na planilha.",
+              "danger")
+        return redirect(url_for("main.dados_cadastrais"))
+    return render_template("importar/dados_previa.html", previa=previa, token=token, campos=CAMPOS,
+                           grupos=ROTULOS_GRUPOS, contagem=previa.contagem_por_grupo())
+
+
+@bp.post("/importar/dados-cadastrais/<token>/confirmar")
+def dados_cadastrais_confirmar(token):
+    from . import dados_cadastrais as dc
+    caminho = _arquivo_importacao(token)
+    if caminho is None:
+        return redirect(url_for("main.dados_cadastrais"))
+    previa = _previa_dados_cadastrais(caminho)
+    grupos = [g for g in request.form.getlist("grupos") if g in dc.GRUPOS]
+    if previa is None or not grupos:
+        flash("Escolha ao menos uma informação para atualizar.", "warning")
+        return redirect(url_for("main.dados_cadastrais_previa", token=token))
+    resultado = dc.aplicar(previa, grupos, so_vazios=request.form.get("modo") == "vazios")
+    db.session.commit()
+    os.remove(caminho)
+    flash(f"Dados cadastrais atualizados: {resultado['empresas']} cliente(s), {resultado['campos']} campo(s) "
+          "alterado(s). Nenhum cliente foi criado ou inativado.", "success")
     return redirect(url_for("main.empresas_lista"))
 
 

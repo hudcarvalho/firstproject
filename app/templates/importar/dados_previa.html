@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Conferir dados cadastrais{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Conferir atualização dos dados cadastrais</h1>
+<div class="row g-3 mb-4">
+  <div class="col-sm-3"><div class="card card-body"><div class="small text-muted">Clientes com algo a atualizar</div><div class="fs-3 fw-semibold text-primary">{{ previa.alteracoes|length }}</div></div></div>
+  <div class="col-sm-3"><div class="card card-body"><div class="small text-muted">Já iguais à planilha</div><div class="fs-3 fw-semibold">{{ previa.sem_mudanca }}</div></div></div>
+  <div class="col-sm-3"><div class="card card-body"><div class="small text-muted">Na planilha, mas não cadastrados (ignorados)</div><div class="fs-3 fw-semibold text-muted">{{ previa.nao_cadastrados }}</div></div></div>
+  <div class="col-sm-3"><div class="card card-body"><div class="small text-muted">Linhas lidas da planilha</div><div class="fs-3 fw-semibold text-muted">{{ previa.total_linhas }}</div></div></div>
+</div>
+
+{% if previa.alteracoes %}
+<form method="post" action="{{ url_for('main.dados_cadastrais_confirmar', token=token) }}" class="card mb-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-md-7">
+        <strong class="d-block mb-2">O que atualizar</strong>
+        {% for g, rotulo in grupos.items() %}
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="grupos" value="{{ g }}" id="g-{{ g }}" {{ 'checked' if contagem[g] else 'disabled' }}>
+          <label class="form-check-label" for="g-{{ g }}">{{ rotulo }} <span class="text-muted small">({{ contagem[g] }} cliente{{ 's' if contagem[g] != 1 }})</span></label>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="col-md-5">
+        <strong class="d-block mb-2">Campos que já estão preenchidos no cadastro</strong>
+        <div class="form-check"><input class="form-check-input" type="radio" name="modo" value="substituir" id="m-sub" checked>
+          <label class="form-check-label" for="m-sub">Substituir pelo valor da planilha</label></div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="modo" value="vazios" id="m-vaz">
+          <label class="form-check-label" for="m-vaz">Manter o do cadastro (só preencher o que está em branco)</label></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer"><button class="btn btn-success" onclick="return confirm('Gravar as alterações nos clientes?')">Atualizar clientes</button>
+    <a class="btn btn-link" href="{{ url_for('main.dados_cadastrais') }}">Cancelar</a></div>
+</form>
+
+<div class="card">
+  <div class="card-header"><strong>O que muda em cada cliente</strong> <span class="small text-muted">(cinza = como está hoje; verde = como vai ficar)</span></div>
+  <div class="table-responsive" style="max-height: 70vh">
+  <table class="table table-sm align-middle mb-0">
+    <thead class="table-light sticky-top"><tr><th>Cód.</th><th>Cliente</th><th>Campo</th><th>Hoje</th><th>Planilha</th></tr></thead>
+    <tbody>
+    {% for a in previa.alteracoes %}
+      {% for campo, (atual, novo) in a.mudancas.items() %}
+      <tr{% if loop.first %} class="border-top border-2"{% endif %}>
+        {% if loop.first %}<td rowspan="{{ a.mudancas|length }}" class="text-muted align-top">{{ a.empresa.codigo or '' }}</td>
+        <td rowspan="{{ a.mudancas|length }}" class="align-top">{{ a.empresa.razao_social }}
+          {% if a.observacao %}<div class="small text-warning-emphasis">⚠ {{ a.observacao }}</div>{% endif %}</td>{% endif %}
+        <td class="small text-nowrap">{{ campos[campo] }}</td>
+        <td class="small text-muted">{{ atual or '—' }}</td>
+        <td class="small text-success-emphasis">{{ novo }}</td>
+      </tr>
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-info">Nada a atualizar: os clientes cadastrados já estão iguais à planilha (ou nenhum CNPJ da planilha está cadastrado).</div>
+{% endif %}
+{% endblock %}

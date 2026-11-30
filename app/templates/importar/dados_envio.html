@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Atualizar dados cadastrais{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Atualizar dados cadastrais dos clientes</h1>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <form method="post" enctype="multipart/form-data" class="card card-body"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="form-label" for="arquivo">Planilha (.csv, .xls ou .xlsx) — ex.: exportação do sistema contábil</label>
+      <input type="file" class="form-control mb-3" name="arquivo" id="arquivo" accept=".xls,.xlsx,.csv" required>
+      <div><button class="btn btn-primary">Enviar e conferir</button></div>
+      <p class="small text-muted mt-3 mb-0">Nada é gravado neste passo: primeiro o sistema mostra, cliente a cliente, o que vai mudar.</p>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <div class="card card-body small">
+      <strong class="mb-2">Como funciona</strong>
+      <ul class="mb-2">
+        <li>Cada cliente é localizado pelo <strong>CNPJ/CPF</strong>. Só clientes <strong>já cadastrados</strong> são atualizados:
+          nenhum é criado nem inativado.</li>
+        <li>Informações atualizadas (você escolhe na prévia):
+          <ul>{% for g in grupos.values() %}<li>{{ g }}</li>{% endfor %}</ul></li>
+        <li>Célula vazia na planilha <strong>não apaga</strong> o que já está no cadastro.</li>
+        <li>As demais colunas da planilha são ignoradas.</li>
+      </ul>
+      <span class="text-muted">Colunas reconhecidas pelo cabeçalho: CNPJ, Nome fantasia, Inscrição Estadual, Inscrição Municipal,
+        Logradouro, Endereço, Número, Complemento, Bairro, Cidade, CEP, e-mail, DDD, Telefone, DDD Celular e Celular.</span>
+    </div>
+  </div>
+</div>
+<p class="mt-3"><a href="{{ url_for('main.importar') }}">← Importar clientes novos (outra ferramenta)</a></p>
+{% endblock %}

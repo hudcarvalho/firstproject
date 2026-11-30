@@ -17,7 +17,7 @@ RASTREADOS = {
     m.Empresa: ("Cadastro da empresa", {
         "codigo": "Código", "razao_social": "Razão social", "nome_fantasia": "Nome fantasia", "cnpj": "CNPJ",
         "inscricao_estadual": "Inscrição estadual", "inscricao_municipal": "Inscrição municipal",
-        "email": "E-mail", "telefone": "Telefone", "endereco": "Endereço", "numero": "Número",
+        "email": "E-mail", "telefone": "Telefone", "endereco": "Endereço", "numero": "Número", "complemento": "Complemento",
         "bairro": "Bairro", "cidade": "Cidade", "cep": "CEP", "regime_id": "Tributação", "grupo_id": "Grupo econômico",
         "observacoes": "Observações", "ativo": "Ativa"}),
     m.EmpresaModulo: ("Rotina da empresa", {
