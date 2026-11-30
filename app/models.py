@@ -159,9 +159,10 @@ class Empresa(db.Model):
     inscricao_estadual = db.Column(db.String(30))
     inscricao_municipal = db.Column(db.String(30))
     email = db.Column(db.String(120))
-    telefone = db.Column(db.String(30))
+    telefone = db.Column(db.String(60))  # pode ter telefone e celular
     endereco = db.Column(db.String(200))  # logradouro (rua, avenida…)
     numero = db.Column(db.String(20))
+    complemento = db.Column(db.String(100))
     bairro = db.Column(db.String(100))
     cidade = db.Column(db.String(100))
     cep = db.Column(db.String(9))  # 00000-000

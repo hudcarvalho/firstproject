@@ -2,6 +2,10 @@
 {% block title %}Importar clientes{% endblock %}
 {% block content %}
 <h1 class="h3 mb-3">Importar clientes de planilha</h1>
+<div class="alert alert-light border d-flex flex-wrap align-items-center gap-2 py-2">
+  Quer só <strong>completar o cadastro</strong> de quem já é cliente (endereço, inscrições, e-mail, telefone, nome fantasia)?
+  <a class="btn btn-sm btn-outline-primary ms-auto" href="{{ url_for('main.dados_cadastrais') }}">Atualizar dados cadastrais</a>
+</div>
 <div class="row g-4">
   <div class="col-lg-6">
     <form method="post" enctype="multipart/form-data" class="card card-body"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -32,7 +32,7 @@
     <div class="col-md-4"><label class="form-label">Inscrição estadual</label><input class="form-control" name="inscricao_estadual" value="{{ empresa.inscricao_estadual or '' }}"></div>
     <div class="col-md-4"><label class="form-label">Inscrição municipal</label><input class="form-control" name="inscricao_municipal" value="{{ empresa.inscricao_municipal or '' }}"></div>
     <div class="col-md-4"><label class="form-label">E-mail</label><input type="email" class="form-control" name="email" value="{{ empresa.email or '' }}"></div>
-    <div class="col-md-4"><label class="form-label">Telefone</label><input class="form-control" name="telefone" value="{{ empresa.telefone or '' }}"></div>
+    <div class="col-md-4"><label class="form-label">Telefone</label><input class="form-control" name="telefone" maxlength="60" value="{{ empresa.telefone or '' }}"></div>
     <div class="col-md-4"><label class="form-label">Grupo econômico</label>
       <input class="form-control" name="grupo" list="lista-grupos" autocomplete="off" value="{{ empresa.grupo.nome if empresa.grupo else '' }}" placeholder="Nenhum">
       <datalist id="lista-grupos">{% for g in grupos %}<option value="{{ g.nome }}"></option>{% endfor %}</datalist>
@@ -43,8 +43,9 @@
   <div class="row g-3 mb-4">
     <div class="col-md-6"><label class="form-label" for="endereco">Endereço</label><input class="form-control" name="endereco" id="endereco" maxlength="200" value="{{ empresa.endereco or '' }}" placeholder="Rua, avenida…"></div>
     <div class="col-md-2"><label class="form-label" for="numero">Número</label><input class="form-control" name="numero" id="numero" maxlength="20" value="{{ empresa.numero or '' }}"></div>
+    <div class="col-md-4"><label class="form-label" for="complemento">Complemento</label><input class="form-control" name="complemento" id="complemento" maxlength="100" value="{{ empresa.complemento or '' }}" placeholder="Sala, andar…"></div>
     <div class="col-md-4"><label class="form-label" for="bairro">Bairro</label><input class="form-control" name="bairro" id="bairro" maxlength="100" value="{{ empresa.bairro or '' }}"></div>
-    <div class="col-md-6"><label class="form-label" for="cidade">Cidade</label><input class="form-control" name="cidade" id="cidade" maxlength="100" value="{{ empresa.cidade or '' }}"></div>
+    <div class="col-md-5"><label class="form-label" for="cidade">Cidade</label><input class="form-control" name="cidade" id="cidade" maxlength="100" value="{{ empresa.cidade or '' }}"></div>
     <div class="col-md-3"><label class="form-label" for="cep">CEP</label><input class="form-control" name="cep" id="cep" maxlength="9" inputmode="numeric" value="{{ empresa.cep or '' }}" placeholder="00000-000"
         oninput="let d=this.value.replace(/\D/g,'').slice(0,8); this.value = d.length > 5 ? d.slice(0,5)+'-'+d.slice(5) : d;"></div>
   </div>
