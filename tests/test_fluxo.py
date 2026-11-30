@@ -471,3 +471,11 @@ def test_tributacao_em_branco(client, app):
     ws = load_workbook(BytesIO(client.post("/empresas/exportar", data={"ids": str(eid)}).data)).active
     assert ws["F2"].value is None
 
+
+
+def test_paginas_compactadas_quando_o_navegador_aceita(client):
+    import gzip
+    r = client.get("/empresas", headers={"Accept-Encoding": "gzip, deflate, br"})
+    assert r.headers.get("Content-Encoding") == "gzip" and "Accept-Encoding" in r.headers.get("Vary", "")
+    assert "Clientes" in gzip.decompress(r.data).decode()
+    assert client.get("/empresas").headers.get("Content-Encoding") is None  # navegador sem gzip

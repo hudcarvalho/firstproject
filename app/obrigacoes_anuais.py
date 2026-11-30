@@ -5,10 +5,11 @@ from datetime import date, datetime
 from io import BytesIO
 
 from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, send_file, url_for
+from sqlalchemy.orm import selectinload
 
 from . import acesso
 from .competencia import fmt_documento
-from .models import Empresa, Modulo, ObrigacaoAnual, db
+from .models import Empresa, EmpresaModulo, Modulo, ObrigacaoAnual, db
 
 bp = Blueprint("obrigacoes_anuais", __name__, url_prefix="/obrigacoes")
 
@@ -41,7 +42,9 @@ def _responsavel(empresa, modulo):
 
 
 def _dados(ano, inativas=False):
-    q = acesso.filtrar(Empresa.query)
+    # tributação e responsável carregados de uma vez (antes: uma consulta por empresa, lento no servidor)
+    q = acesso.filtrar(Empresa.query).options(
+        selectinload(Empresa.regime), selectinload(Empresa.controles).selectinload(EmpresaModulo.responsavel))
     if not inativas:
         q = q.filter(Empresa.ativo.is_(True))
     empresas = sorted(q.all(), key=lambda e: (_ordem_codigo(e), e.razao_social.lower()))
