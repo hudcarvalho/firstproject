@@ -160,6 +160,8 @@ def create_app(config=None):
     from .cli import registrar_comandos
     registrar_comandos(app)
 
+    _comprimir_respostas(app)
+
     # Para rodar "flask db ..." sem mexer no banco antes.
     if os.environ.get("CONTROLE_SKIP_DB_INIT") != "1":
         with app.app_context():
@@ -186,3 +188,30 @@ def preparar_banco():
 
     from .seed import seed
     seed()
+
+
+def _comprimir_respostas(app):
+    """Páginas compactadas (gzip) quando o navegador aceita: a lista de clientes e a aba Obrigações
+    têm centenas de KB de HTML e passam a trafegar ~10x menos, o que pesa com várias pessoas usando
+    a mesma internet."""
+    import gzip
+
+    from flask import request
+
+    tipos = ("text/html", "application/json", "text/css", "text/javascript", "application/javascript", "text/plain")
+
+    @app.after_request
+    def comprimir(resposta):
+        if (resposta.direct_passthrough or resposta.status_code < 200 or resposta.status_code >= 300
+                or "gzip" not in request.headers.get("Accept-Encoding", "").lower()
+                or resposta.mimetype not in tipos or "Content-Encoding" in resposta.headers
+                or "attachment" in resposta.headers.get("Content-Disposition", "")):
+            return resposta
+        dados = resposta.get_data()
+        if len(dados) < 2000:
+            return resposta
+        resposta.set_data(gzip.compress(dados, compresslevel=6))
+        resposta.headers["Content-Encoding"] = "gzip"
+        resposta.headers["Content-Length"] = str(len(resposta.get_data()))
+        resposta.vary.add("Accept-Encoding")
+        return resposta
