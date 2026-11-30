@@ -479,3 +479,30 @@ def test_paginas_compactadas_quando_o_navegador_aceita(client):
     assert r.headers.get("Content-Encoding") == "gzip" and "Accept-Encoding" in r.headers.get("Vary", "")
     assert "Clientes" in gzip.decompress(r.data).decode()
     assert client.get("/empresas").headers.get("Content-Encoding") is None  # navegador sem gzip
+
+
+def test_endereco_no_cadastro_e_na_exportacao(client, app):
+    from io import BytesIO
+
+    from openpyxl import load_workbook
+    eid = _cadastrar(client, app)
+    html = client.get(f"/empresas/{eid}").get_data(as_text=True)
+    for campo in ("endereco", "numero", "bairro", "cidade", "cep"):
+        assert f'name="{campo}"' in html
+    with app.app_context():
+        rid = Empresa.query.one().regime_id
+    dados = {"razao_social": "ACME Ltda", "cnpj": CNPJ, "regime_id": rid, "ativo": "on",
+             "endereco": "Rua das Flores", "numero": "123", "bairro": "Centro", "cidade": "São Paulo", "cep": "01310100"}
+    assert client.post(f"/empresas/{eid}/editar", data=dados).status_code == 302
+    with app.app_context():
+        e = db.session.get(Empresa, eid)
+        assert (e.endereco, e.numero, e.bairro, e.cidade, e.cep) == ("Rua das Flores", "123", "Centro", "São Paulo",
+                                                                    "01310-100")
+    r = client.post(f"/empresas/{eid}/editar", data=dict(dados, cep="123"))
+    assert "CEP inválido" in r.get_data(as_text=True)
+    with app.app_context():
+        assert db.session.get(Empresa, eid).cep == "01310-100"  # não salvou o inválido
+    r = client.post("/empresas/exportar", data={"ids": str(eid)})
+    ws = load_workbook(BytesIO(r.data)).active
+    cab = [c.value for c in ws[1]]
+    assert ws.cell(2, cab.index("CEP") + 1).value == "01310-100" and ws.cell(2, cab.index("Cidade") + 1).value == "São Paulo"
