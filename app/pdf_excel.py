@@ -13,7 +13,7 @@ from io import BytesIO
 
 MAX_PAGINAS = 150
 MODOS = {"auto": "Automático (reconhece extratos do Itaú, Bradesco, Santander, Caixa, Banco do Brasil, C6, Nubank, "
-                 "Safra e BMP; nos demais, layout da página)",
+                 "Safra e BMP, e o Resumo da Folha de Pagamento; nos demais, layout da página)",
          "layout": "Layout da página (relatórios, com ou sem bordas)",
          "tabelas": "Somente tabelas com linhas/bordas"}
 
@@ -249,6 +249,21 @@ def converter(conteudo, modo="auto", aba_por_pagina=False, converter_numeros=Tru
                 return planilha(ex), total, len(ex.movimentos)
         pdf = _abrir_pdf(conteudo)
         paginas = pdf.pages
+    if modo == "auto":
+        from . import folha_resumo
+        try:
+            folha = folha_resumo.e_resumo_folha(pdf)
+        except Exception:
+            folha = False
+        if folha:
+            try:
+                resumo = folha_resumo.ler(pdf)
+            finally:
+                pdf.close()
+            if resumo.rubricas:
+                return folha_resumo.planilha([resumo]), total, len(resumo.rubricas)
+            pdf = _abrir_pdf(conteudo)
+            paginas = pdf.pages
     if modo == "auto":
         from . import (extrato_bb, extrato_bmp, extrato_bradesco, extrato_c6, extrato_caixa, extrato_itau,
                        extrato_itau_conta, extrato_itau_periodo, extrato_nubank, extrato_safra, extrato_santander)
@@ -542,6 +557,21 @@ def _extrato_do_arquivo(nome, conteudo):
         pdf.close()
 
 
+def _resumo_folha_do_arquivo(nome, conteudo):
+    """Resumo da Folha de Pagamento reconhecido no PDF, ou None."""
+    from . import folha_resumo
+    pdf = _abrir_validando(conteudo, nome)
+    try:
+        if folha_resumo.e_resumo_folha(pdf):
+            r = folha_resumo.ler(pdf)
+            return r if r.rubricas else None
+    except Exception:
+        return None
+    finally:
+        pdf.close()
+    return None
+
+
 def _linhas_do_pdf(nome, conteudo, modo, converter_numeros, contador):
     from .ocr import e_imagem
     if e_imagem(conteudo):
@@ -600,7 +630,12 @@ def converter_varios(arquivos, modo="auto", converter_numeros=True, aba_por_arqu
             arquivos = [(nome, c) for nome, c in arquivos if nome not in lidos]
         else:
             fotos_lidas = 0
+    folhas = []
     for nome, conteudo in arquivos:
+        resumo = _resumo_folha_do_arquivo(nome, conteudo) if modo == "auto" and conteudo.startswith(b"%PDF") else None
+        if resumo is not None:
+            folhas.append(resumo)
+            continue
         ex = (_extrato_do_arquivo(nome, conteudo)
               if (modo == "auto" and not e_imagem(conteudo)) or e_planilha(conteudo) else None)
         if ex is not None:
@@ -613,8 +648,11 @@ def converter_varios(arquivos, modo="auto", converter_numeros=True, aba_por_arqu
         info["ocr"] = contador.paginas + fotos_lidas
 
     extratos = [juntar(lista) for lista in contas.values()]
-    if len(extratos) == 1 and not genericos:
+    if len(extratos) == 1 and not genericos and not folhas:
         return planilha(extratos[0]), n_arquivos, len(extratos[0].movimentos)
+    if folhas and not extratos and not genericos:
+        from . import folha_resumo
+        return folha_resumo.planilha(folhas), n_arquivos, sum(len(f.rubricas) for f in folhas)
 
     wb = Workbook()
     padrao = wb.active
@@ -630,6 +668,11 @@ def converter_varios(arquivos, modo="auto", converter_numeros=True, aba_por_arqu
         return nome
 
     total = 0
+    if folhas:
+        from . import folha_resumo
+        folha_resumo.planilha(folhas, wb=wb)
+        usados.update(n.casefold() for n in ("Resumo", "Rubricas", "Por rubrica", "Encargos e totais"))
+        total += sum(len(f.rubricas) for f in folhas)
     for ex in extratos:
         sufixo = " " + unico(f"{ex.banco} {ex.conta}".strip(), 14)
         planilha(ex, wb=wb, sufixo=sufixo)
