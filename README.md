@@ -108,6 +108,12 @@ os demais ficam ocultos até serem ativados em *Cadastros → Módulos*.
   período), o **Safra** (lançamentos agrupados por dia, do mais novo ao mais antigo, com os saldos da
   Poupança Plus em aba própria) e o **BMP** (Extrato Geral, com tipo, favorecido/DOC e ID da
   transação). PDFs com estrutura danificada são regravados automaticamente antes da leitura.
+  O **Resumo da Folha de Pagamento** (relatório mensal da folha, por CNPJ e competência) sai em
+  três abas: *Eventos* (seção Folha/Férias/Rescisão, vencimento ou desconto, código, descrição,
+  referência e valor — uma linha por evento, com filtro), *Totais* (soma dos eventos por seção
+  conferida com os totais impressos no relatório e com o total geral de vencimentos e descontos)
+  e *Resumo geral* (INSS, FGTS, IRRF, totais, funcionários e provisões). Vários resumos enviados
+  juntos (ex.: CNPJs ou meses diferentes) ficam em abas com a competência e o final do CNPJ.
 - **Acesso por responsável**: administradores (Cadastros → Usuários → "Administrador") veem e
   alteram tudo. Os demais usuários veem só as empresas em que o Responsável vinculado ao seu
   usuário é o responsável (lista de clientes, Obrigações, Distribuição, LALUR, quotas, painel e

@@ -1,6 +1,7 @@
 """Gerador de PDF simples (texto, linhas e faixas), sem dependências externas.
 
-Usa as fontes padrão Helvetica e Helvetica-Bold do PDF com codificação WinAnsi (cp1252),
+Usa as fontes padrão Helvetica e Helvetica-Bold do PDF (e Courier, de largura fixa, com mono=True)
+com codificação WinAnsi (cp1252),
 que cobre os acentos do português. As larguras dos caracteres (métricas AFM da Adobe, em
 milésimos do tamanho da fonte) permitem alinhar valores à direita.
 """
@@ -57,7 +58,9 @@ def _texto_pdf(s):
     return b.replace(b"\\", b"\\\\").replace(b"(", b"\\(").replace(b")", b"\\)")
 
 
-def largura(s, tamanho, negrito=False):
+def largura(s, tamanho, negrito=False, mono=False):
+    if mono:
+        return len(_cp1252(s)) * 600 * tamanho / 1000
     tabela = LARGURAS[negrito]
     return sum(tabela[c] for c in _cp1252(s)) * tamanho / 1000
 
@@ -78,14 +81,14 @@ class Documento:
     def _atual(self):
         return self.paginas[-1]
 
-    def texto(self, x, y, s, tamanho=9, negrito=False, alinhar="esquerda", cinza=0):
+    def texto(self, x, y, s, tamanho=9, negrito=False, alinhar="esquerda", cinza=0, mono=False):
         if s is None or s == "":
             return
         if alinhar == "direita":
-            x -= largura(s, tamanho, negrito)
+            x -= largura(s, tamanho, negrito, mono)
         elif alinhar == "centro":
-            x -= largura(s, tamanho, negrito) / 2
-        fonte = "F2" if negrito else "F1"
+            x -= largura(s, tamanho, negrito, mono) / 2
+        fonte = "F3" if mono else "F2" if negrito else "F1"
         yp = self.altura_pagina - y
         self._atual.append(b"%.3f g BT /%s %.2f Tf %.2f %.2f Td (%s) Tj ET" % (
             cinza, fonte.encode(), tamanho, x, yp, _texto_pdf(s)))
@@ -111,14 +114,15 @@ class Documento:
         raiz_paginas = novo(None)
         f1 = novo(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
         f2 = novo(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
+        f3 = novo(b"<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>")
         ids = []
         for comandos in self.paginas:
             fluxo = b"\n".join(comandos)
             conteudo = novo(b"<< /Length %d >>\nstream\n%s\nendstream" % (len(fluxo), fluxo))
             ids.append(novo(
                 b"<< /Type /Page /Parent %d 0 R /MediaBox [0 0 %.2f %.2f] "
-                b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R >> >> /Contents %d 0 R >>" % (
-                    raiz_paginas, self.largura_pagina, self.altura_pagina, f1, f2, conteudo)))
+                b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R /F3 %d 0 R >> >> /Contents %d 0 R >>" % (
+                    raiz_paginas, self.largura_pagina, self.altura_pagina, f1, f2, f3, conteudo)))
         objetos[catalogo - 1] = b"<< /Type /Catalog /Pages %d 0 R >>" % raiz_paginas
         objetos[raiz_paginas - 1] = b"<< /Type /Pages /Kids [%s] /Count %d >>" % (
             b" ".join(b"%d 0 R" % i for i in ids), len(ids))
