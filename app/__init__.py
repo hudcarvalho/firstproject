@@ -113,7 +113,7 @@ def create_app(config=None):
             agora = datetime.now()
             # alertas de hoje com horário mais tarde: a página avisa sozinha quando chegar a hora
             mais_tarde = [{"ms": int((a.momento - agora).total_seconds() * 1000), "hora": a.hora.strftime("%H:%M"),
-                           "texto": a.texto, "empresa": a.empresa.razao_social if a.empresa else ""}
+                           "texto": a.texto + (f" (de {a.usuario.nome})" if a.usuario_id != current_user.id else ""), "empresa": a.empresa.razao_social if a.empresa else ""}
                           for a in ainda_hoje()]
             return {"meus_alertas_hoje": pendentes_hoje(), "meus_alertas_mais_tarde": mais_tarde}
         except Exception:  # o alerta nunca derruba a página

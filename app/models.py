@@ -508,6 +508,19 @@ class Alerta(db.Model):
     concluido_em = db.Column(db.DateTime)
 
     empresa = db.relationship("Empresa")
+    usuario = db.relationship("Usuario")
+    compartilhamentos = db.relationship("AlertaCompartilhamento", back_populates="alerta",
+                                        cascade="all, delete-orphan")
+
+    def compartilhamento_de(self, usuario_id):
+        return next((c for c in self.compartilhamentos if c.usuario_id == usuario_id), None)
+
+    def concluido_para(self, usuario_id):
+        """Cada pessoa conclui o seu: quem criou, no próprio alerta; quem recebeu, no compartilhamento."""
+        if self.usuario_id == usuario_id:
+            return self.concluido_em
+        c = self.compartilhamento_de(usuario_id)
+        return c.concluido_em if c else None
 
     @property
     def momento(self):
@@ -517,3 +530,17 @@ class Alerta(db.Model):
     @property
     def quando_rotulo(self):
         return self.data.strftime("%d/%m/%Y") + (self.hora.strftime(" %H:%M") if self.hora else "")
+
+
+class AlertaCompartilhamento(db.Model):
+    """Alerta compartilhado com outro usuário (só com quem o autor escolheu)."""
+
+    __table_args__ = (db.UniqueConstraint("alerta_id", "usuario_id"),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    alerta_id = db.Column(db.Integer, db.ForeignKey("alerta.id"), nullable=False, index=True)
+    usuario_id = db.Column(db.Integer, db.ForeignKey("usuario.id"), nullable=False, index=True)
+    concluido_em = db.Column(db.DateTime)  # cada pessoa marca o seu "concluído"
+
+    alerta = db.relationship("Alerta", back_populates="compartilhamentos")
+    usuario = db.relationship("Usuario")

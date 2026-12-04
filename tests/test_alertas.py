@@ -85,3 +85,46 @@ def test_alerta_com_horario(client, app):
     client.post(f"/alertas/{tarde_id}/adiar", data={"data": hoje, "hora": ""})
     with app.app_context():
         assert db.session.get(Alerta, tarde_id).hora is None
+
+
+def test_compartilhar_com_quem_eu_escolher(client, app):
+    from app.models import AlertaCompartilhamento, Usuario
+    hoje = date.today().isoformat()
+    criar_usuario(app, "ana@x.com", admin=False, nome="Ana")
+    criar_usuario(app, "bia@x.com", admin=False, nome="Bia")
+    with app.app_context():
+        ana = Usuario.query.filter_by(email="ana@x.com").one().id
+    html = client.get("/alertas/").get_data(as_text=True)
+    assert "Compartilhar com" in html and "Ana" in html and "Bia" in html
+    r = client.post("/alertas/", data={"texto": "Verificar conta 37", "data": hoje, "compartilhar": [str(ana)]},
+                    follow_redirects=True)
+    assert "compartilhado com Ana" in r.get_data(as_text=True)
+    with app.app_context():
+        aid = Alerta.query.one().id
+    c_ana, c_bia = app.test_client(), app.test_client()
+    entrar(c_ana, "ana@x.com")
+    entrar(c_bia, "bia@x.com")
+    topo = c_ana.get("/empresas").get_data(as_text=True)
+    assert 'id="meus-alertas"' in topo and "Verificar conta 37" in topo and "(de " in topo
+    assert "Verificar conta 37" not in c_bia.get("/empresas").get_data(as_text=True)  # não foi compartilhado
+    assert "Verificar conta 37" not in c_bia.get("/alertas/").get_data(as_text=True)
+    # quem recebe conclui só para si; não adia, não exclui, não muda o compartilhamento
+    assert c_ana.post(f"/alertas/{aid}/adiar", data={"data": hoje}).status_code == 404
+    assert c_ana.post(f"/alertas/{aid}/excluir").status_code == 404
+    assert c_ana.post(f"/alertas/{aid}/compartilhar").status_code == 404
+    assert c_bia.post(f"/alertas/{aid}/concluir").status_code == 404
+    c_ana.post(f"/alertas/{aid}/concluir")
+    assert 'id="meus-alertas"' not in c_ana.get("/empresas").get_data(as_text=True)
+    assert "Verificar conta 37" in client.get("/empresas").get_data(as_text=True)  # o autor ainda não concluiu
+    assert "compartilhado com" in client.get("/alertas/").get_data(as_text=True)
+    # adiar volta a avisar quem recebeu; o autor pode trocar as pessoas
+    client.post(f"/alertas/{aid}/adiar", data={"data": hoje})
+    assert "Verificar conta 37" in c_ana.get("/empresas").get_data(as_text=True)
+    with app.app_context():
+        bia = Usuario.query.filter_by(email="bia@x.com").one().id
+    client.post(f"/alertas/{aid}/compartilhar", data={"compartilhar": [str(bia)]})
+    assert "Verificar conta 37" not in c_ana.get("/alertas/").get_data(as_text=True)
+    assert "Verificar conta 37" in c_bia.get("/alertas/").get_data(as_text=True)
+    client.post(f"/alertas/{aid}/excluir")
+    with app.app_context():
+        assert AlertaCompartilhamento.query.count() == 0
