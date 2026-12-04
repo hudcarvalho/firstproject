@@ -92,7 +92,7 @@
       <a class="btn btn-sm btn-info ms-auto" href="{{ url_for('alertas.lista') }}">Ver e concluir</a>
     </div>
     <ul class="mb-0 mt-1 small">
-      {% for a in meus_alertas_hoje[:5] %}<li>{{ a.quando_rotulo }} — {{ a.texto }}{% if a.empresa %} <span class="text-muted">({{ a.empresa.razao_social }})</span>{% endif %}</li>{% endfor %}
+      {% for a in meus_alertas_hoje[:5] %}<li>{{ a.quando_rotulo }} — {{ a.texto }}{% if a.usuario_id != current_user.id %} <span class="text-primary">(de {{ a.usuario.nome }})</span>{% endif %}{% if a.empresa %} <span class="text-muted">({{ a.empresa.razao_social }})</span>{% endif %}</li>{% endfor %}
       {% if meus_alertas_hoje|length > 5 %}<li>… e mais {{ meus_alertas_hoje|length - 5 }}</li>{% endif %}
     </ul>
   </div>
