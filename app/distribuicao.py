@@ -124,7 +124,8 @@ def empresa(id):
 
 
 def _salvar_valores(empresa, ano):
-    """Campos do formulário: v-<socio_id>-<mes>. Vazio apaga o valor do mês."""
+    """Campos do formulário: v-<socio_id>-<mes>. Vazio apaga o valor do mês; 0 fica gravado (mês
+    preenchido, sem distribuição: o ícone da lista de clientes fica azul)."""
     socios = {s.id: s for s in empresa.socios}
     existentes = {}
     if socios:
@@ -151,7 +152,7 @@ def _salvar_valores(empresa, ano):
             erros.append(f"{socios[socio_id].nome} — {MESES[mes - 1]}: o valor não pode ser negativo.")
             continue
         atual = existentes.get((socio_id, mes))
-        if valor is None or valor == 0:
+        if valor is None:
             if atual:
                 db.session.delete(atual)
         elif atual:

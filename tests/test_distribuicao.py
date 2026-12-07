@@ -165,20 +165,21 @@ def test_quotas_dos_socios(client, app, empresas):
 
 
 def test_icone_distribuicao_na_lista_de_clientes(client, app, empresas):
-    from datetime import date
+    from app.routes import mes_de_referencia
     a, b = empresas
     client.post(f"/distribuicao/{a}/socios", data={"nome": "Ana", "documento": CPF1})
     with app.app_context():
         socio = Socio.query.filter_by(empresa_id=a).one().id
-    ano = date.today().year
-    client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{socio}-1": "1.500,00"})
+    ano, mes = mes_de_referencia()  # o verde/vermelho vale para o ano do mês a preencher
+    outro_mes = 1 if mes != 1 else 2
+    client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{socio}-{outro_mes}": "1.500,00"})
     client.post(f"/distribuicao/{a}?ano={ano - 1}", data={f"v-{socio}-2": "999"})  # outro ano não conta
     html = client.get("/empresas").get_data(as_text=True)
-    assert f'class="icone-dist ok" href="/distribuicao/{a}"' in html
-    assert f'class="icone-dist pendente" href="/distribuicao/{b}"' in html
+    assert f'class="icone-dist ok" href="/distribuicao/{a}?ano={ano}"' in html
+    assert f'class="icone-dist pendente" href="/distribuicao/{b}?ano={ano}"' in html
     assert f"Distribuição de lucros {ano}: R$ 1.500,00" in html
-    assert f"Sem distribuição de lucros lançada em {ano}" in html
-    # dados para o filtro "Com lançamento / Sem lançamento"
+    assert f"Sem distribuição de lucros em {ano}" in html
+    # dados para o filtro pela cor
     assert 'id="f-dist"' in html
     assert html.count('data-dist="1"') == 1 and html.count('data-dist="0"') == 1
 
@@ -245,3 +246,46 @@ def test_exportar_pdf_da_grade(client, app, empresas):
     for trecho in ("Lucros distribuídos (R$)", "2026", "Sócio Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez Total",
                    "529.982.247-25", "70.000,00", "17.567,12", "87.567,12", "67.567,12", "20.000,00"):
         assert trecho in texto, trecho
+
+
+def test_mes_de_referencia():
+    from datetime import date
+
+    from app.routes import mes_de_referencia
+    assert mes_de_referencia(date(2026, 12, 7)) == (2026, 11)
+    assert mes_de_referencia(date(2027, 1, 5)) == (2026, 12)  # em janeiro, preenche dezembro do ano anterior
+
+
+def test_icone_azul_quando_o_mes_a_preencher_foi_preenchido(client, app, empresas):
+    import re
+
+    from app.routes import mes_de_referencia
+    a, b = empresas
+    ano, mes = mes_de_referencia()
+    outro_mes = 1 if mes != 1 else 2
+    client.post(f"/distribuicao/{a}/socios", data={"nome": "Ana", "documento": CPF1})
+    client.post(f"/distribuicao/{b}/socios", data={"nome": "Bia", "documento": CPF2})
+    with app.app_context():
+        ana = Socio.query.filter_by(nome="Ana").one().id
+        bia = Socio.query.filter_by(nome="Bia").one().id
+
+    def icones():
+        html = client.get("/empresas").get_data(as_text=True)
+        return {eid: re.search(rf'data-id="{eid}".*?icone-dist (\w+)', html, re.S)[1] for eid in (a, b)}
+
+    assert icones() == {a: "pendente", b: "pendente"}  # vermelho: sem distribuição no ano
+    client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{ana}-{outro_mes}": "1.000,00"})
+    assert icones() == {a: "ok", b: "pendente"}  # verde: tem distribuição, mas o mês a preencher não
+    # mês a preencher com valor -> azul; com 0 (sem distribuição, mas preenchido) -> azul também
+    client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{ana}-{mes}": "500,00"})
+    client.post(f"/distribuicao/{b}?ano={ano}", data={f"v-{bia}-{mes}": "0"})
+    assert icones() == {a: "mes", b: "mes"}
+    with app.app_context():
+        assert DistribuicaoLucro.query.filter_by(socio_id=bia, mes=mes).one().valor == 0  # o 0 fica gravado
+    assert "0,00" in client.get(f"/distribuicao/{b}?ano={ano}").get_data(as_text=True)
+    # filtro pela cor
+    html = client.get("/empresas").get_data(as_text=True)
+    assert 'value="m">🔵' in html and 'data-dist="m"' in html
+    # apagar (campo vazio) volta a ficar pendente
+    client.post(f"/distribuicao/{b}?ano={ano}", data={f"v-{bia}-{mes}": ""})
+    assert icones()[b] == "pendente"
