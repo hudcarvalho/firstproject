@@ -22,7 +22,7 @@ body { background: #f5f6f8; }
   margin-right: .35rem; border-radius: 50%; font-weight: 700; font-size: .8rem; color: #fff; text-decoration: none;
   vertical-align: middle; }
 .icone-dist.ok { background: #198754; }
-.icone-dist.pendente { background: #adb5bd; }  /* cinza: sem distribuição no ano */
+.icone-dist.vazio { visibility: hidden; }  /* sem distribuição: sem ícone, só o espaço */
 .icone-dist.mes { background: #0d6efd; }  /* mês a preencher já preenchido */
 .icone-dist:hover { color: #fff; filter: brightness(1.15); }
 .planilha .filtro-dist { flex: 0 0 auto; width: 12.5rem; }
