@@ -176,7 +176,7 @@ def test_icone_distribuicao_na_lista_de_clientes(client, app, empresas):
     client.post(f"/distribuicao/{a}?ano={ano - 1}", data={f"v-{socio}-2": "999"})  # outro ano não conta
     html = client.get("/empresas").get_data(as_text=True)
     assert f'class="icone-dist ok" href="/distribuicao/{a}?ano={ano}"' in html
-    assert 'class="icone-dist vazio"' in html and f'href="/distribuicao/{b}?ano={ano}"' not in html  # sem ícone
+    assert f'href="/distribuicao/{b}?ano={ano}"' not in html  # sem distribuição: sem ícone
     assert f"Distribuição de lucros {ano}: R$ 1.500,00" in html
     # dados para o filtro pela cor
     assert 'id="f-dist"' in html
@@ -270,7 +270,8 @@ def test_icone_azul_quando_o_mes_a_preencher_foi_preenchido(client, app, empresa
 
     def icones():
         html = client.get("/empresas").get_data(as_text=True)
-        return {eid: re.search(rf'data-id="{eid}".*?icone-dist (\w+)', html, re.S)[1] for eid in (a, b)}
+        linhas = {eid: re.search(rf'data-id="{eid}".*?</tr>', html, re.S)[0] for eid in (a, b)}
+        return {eid: (re.search(r'icone-dist (\w+)', l) or [None, "vazio"])[1] for eid, l in linhas.items()}
 
     assert icones() == {a: "vazio", b: "vazio"}  # sem distribuição: sem ícone (só o espaço)
     client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{ana}-{outro_mes}": "1.000,00"})
