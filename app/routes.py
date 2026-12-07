@@ -128,17 +128,24 @@ def empresas_lista():
         responsaveis[m.codigo] = sorted(nomes, key=lambda r: r.nome.lower())
     regimes = sorted({e.regime for e in empresas if e.regime}, key=lambda r: r.nome.lower())
     grupos = sorted({e.grupo for e in empresas if e.grupo}, key=lambda g: g.nome.lower())
-    # Distribuição de lucros lançada no ano atual: {empresa_id: total}
-    ano = date.today().year
+    # Distribuição de lucros no ano do mês a preencher: {empresa_id: total} (verde/vermelho) e quem já
+    # preencheu esse mês (azul). O mês a preencher é o anterior: em dezembro, novembro; em janeiro, dezembro.
+    ref_ano, ref_mes = mes_de_referencia()
+    ano = ref_ano
     distribuido = dict(
         db.session.query(Socio.empresa_id, func.sum(DistribuicaoLucro.valor))
         .join(DistribuicaoLucro, DistribuicaoLucro.socio_id == Socio.id)
         .filter(DistribuicaoLucro.ano == ano)
         .group_by(Socio.empresa_id)
     )
+    preenchido_mes = {eid for (eid,) in db.session.query(Socio.empresa_id).join(
+        DistribuicaoLucro, DistribuicaoLucro.socio_id == Socio.id).filter(
+        DistribuicaoLucro.ano == ref_ano, DistribuicaoLucro.mes == ref_mes).distinct()}
     return render_template(
         "empresas/lista.html", empresas=empresas, modulos=modulos,
         responsaveis=responsaveis, regimes=regimes, grupos=grupos, distribuido=distribuido, ano=ano,
+        preenchido_mes=preenchido_mes, mes_ref=f"{MESES_NOMES[ref_mes - 1]}/{ref_ano}",
+        mes_ref_nome=MESES_NOMES[ref_mes - 1],
         # compatibilidade com o antigo link "Mostrar inativas"
         situacao_inicial="todas" if request.args.get("inativas") == "1" else "",
     )
@@ -157,7 +164,7 @@ def empresas_exportar():
     por_id = {e.id: e for e in _com_relacionamentos(acesso.filtrar(Empresa.query.filter(Empresa.id.in_(ids or [0]))))}
     empresas = [por_id[i] for i in ids if i in por_id]
     modulos = Modulo.ativos()
-    ano = date.today().year
+    ano = mes_de_referencia()[0]
     distribuido = dict(
         db.session.query(Socio.empresa_id, func.sum(DistribuicaoLucro.valor))
         .join(DistribuicaoLucro, DistribuicaoLucro.socio_id == Socio.id)
@@ -613,6 +620,16 @@ def modulo_form(id):
             flash("Módulo salvo.", "success")
             return redirect(url_for("main.modulos_lista"))
     return render_template("modulos/form.html", modulo=modulo)
+
+
+MESES_NOMES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+               "outubro", "novembro", "dezembro"]
+
+
+def mes_de_referencia(hoje=None):
+    """Mês da distribuição de lucros a preencher agora: o mês anterior (ano, mês)."""
+    hoje = hoje or date.today()
+    return (hoje.year - 1, 12) if hoje.month == 1 else (hoje.year, hoje.month - 1)
 
 
 # ---------------------------------------------------------------- Importação de clientes
