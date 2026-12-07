@@ -176,9 +176,8 @@ def test_icone_distribuicao_na_lista_de_clientes(client, app, empresas):
     client.post(f"/distribuicao/{a}?ano={ano - 1}", data={f"v-{socio}-2": "999"})  # outro ano não conta
     html = client.get("/empresas").get_data(as_text=True)
     assert f'class="icone-dist ok" href="/distribuicao/{a}?ano={ano}"' in html
-    assert f'class="icone-dist pendente" href="/distribuicao/{b}?ano={ano}"' in html
+    assert 'class="icone-dist vazio"' in html and f'href="/distribuicao/{b}?ano={ano}"' not in html  # sem ícone
     assert f"Distribuição de lucros {ano}: R$ 1.500,00" in html
-    assert f"Sem distribuição de lucros em {ano}" in html
     # dados para o filtro pela cor
     assert 'id="f-dist"' in html
     assert html.count('data-dist="1"') == 1 and html.count('data-dist="0"') == 1
@@ -273,9 +272,9 @@ def test_icone_azul_quando_o_mes_a_preencher_foi_preenchido(client, app, empresa
         html = client.get("/empresas").get_data(as_text=True)
         return {eid: re.search(rf'data-id="{eid}".*?icone-dist (\w+)', html, re.S)[1] for eid in (a, b)}
 
-    assert icones() == {a: "pendente", b: "pendente"}  # cinza: sem distribuição no ano
+    assert icones() == {a: "vazio", b: "vazio"}  # sem distribuição: sem ícone (só o espaço)
     client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{ana}-{outro_mes}": "1.000,00"})
-    assert icones() == {a: "ok", b: "pendente"}  # verde: tem distribuição, mas o mês a preencher não
+    assert icones() == {a: "ok", b: "vazio"}  # verde: tem distribuição, mas o mês a preencher não
     # mês a preencher com valor -> azul; com 0 (sem distribuição, mas preenchido) -> azul também
     client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{ana}-{mes}": "500,00"})
     client.post(f"/distribuicao/{b}?ano={ano}", data={f"v-{bia}-{mes}": "0"})
@@ -288,4 +287,4 @@ def test_icone_azul_quando_o_mes_a_preencher_foi_preenchido(client, app, empresa
     assert 'value="m">🔵' in html and 'data-dist="m"' in html
     # apagar (campo vazio) volta a ficar pendente
     client.post(f"/distribuicao/{b}?ano={ano}", data={f"v-{bia}-{mes}": ""})
-    assert icones()[b] == "pendente"
+    assert icones()[b] == "vazio"
