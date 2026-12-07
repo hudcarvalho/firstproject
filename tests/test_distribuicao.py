@@ -170,7 +170,7 @@ def test_icone_distribuicao_na_lista_de_clientes(client, app, empresas):
     client.post(f"/distribuicao/{a}/socios", data={"nome": "Ana", "documento": CPF1})
     with app.app_context():
         socio = Socio.query.filter_by(empresa_id=a).one().id
-    ano, mes = mes_de_referencia()  # o verde/vermelho vale para o ano do mês a preencher
+    ano, mes = mes_de_referencia()  # o verde/cinza vale para o ano do mês a preencher
     outro_mes = 1 if mes != 1 else 2
     client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{socio}-{outro_mes}": "1.500,00"})
     client.post(f"/distribuicao/{a}?ano={ano - 1}", data={f"v-{socio}-2": "999"})  # outro ano não conta
@@ -273,7 +273,7 @@ def test_icone_azul_quando_o_mes_a_preencher_foi_preenchido(client, app, empresa
         html = client.get("/empresas").get_data(as_text=True)
         return {eid: re.search(rf'data-id="{eid}".*?icone-dist (\w+)', html, re.S)[1] for eid in (a, b)}
 
-    assert icones() == {a: "pendente", b: "pendente"}  # vermelho: sem distribuição no ano
+    assert icones() == {a: "pendente", b: "pendente"}  # cinza: sem distribuição no ano
     client.post(f"/distribuicao/{a}?ano={ano}", data={f"v-{ana}-{outro_mes}": "1.000,00"})
     assert icones() == {a: "ok", b: "pendente"}  # verde: tem distribuição, mas o mês a preencher não
     # mês a preencher com valor -> azul; com 0 (sem distribuição, mas preenchido) -> azul também
