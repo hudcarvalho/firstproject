@@ -49,9 +49,9 @@
         <select class="form-select form-select-sm filtro filtro-dist" id="f-dist" data-param="dist" data-campo="dist"
                 title="Distribuição de lucros — mês a preencher: {{ mes_ref }}">
           <option value="">$ Todos</option>
-          <option value="m">🔵 {{ mes_ref_nome|capitalize }} preenchido</option>
-          <option value="1">🟢 Com distribuição em {{ ano }} ({{ mes_ref_nome }} pendente)</option>
-          <option value="0">🔴 Sem distribuição em {{ ano }} ({{ mes_ref_nome }} pendente)</option>
+          <option value="m">🔵 Distribuição do mês preenchida</option>
+          <option value="1">🟢 Com distribuição em {{ ano }}</option>
+          <option value="0">⚪ Sem distribuição em {{ ano }}</option>
         </select>
         <input type="search" class="form-control form-control-sm filtro" id="f-nome" data-param="nome" placeholder="Filtrar nome…" autocomplete="off" autofocus>
       </div></th>

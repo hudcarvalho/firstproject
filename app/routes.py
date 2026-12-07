@@ -128,7 +128,7 @@ def empresas_lista():
         responsaveis[m.codigo] = sorted(nomes, key=lambda r: r.nome.lower())
     regimes = sorted({e.regime for e in empresas if e.regime}, key=lambda r: r.nome.lower())
     grupos = sorted({e.grupo for e in empresas if e.grupo}, key=lambda g: g.nome.lower())
-    # Distribuição de lucros no ano do mês a preencher: {empresa_id: total} (verde/vermelho) e quem já
+    # Distribuição de lucros no ano do mês a preencher: {empresa_id: total} (verde/cinza) e quem já
     # preencheu esse mês (azul). O mês a preencher é o anterior: em dezembro, novembro; em janeiro, dezembro.
     ref_ano, ref_mes = mes_de_referencia()
     ano = ref_ano
