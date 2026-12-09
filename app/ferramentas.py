@@ -64,24 +64,30 @@ def _nome_saida(filename, padrao):
 def excel_txt():
     """Planilha de lançamentos -> TXT de importação. O arquivo não é guardado no servidor."""
     codigo = (request.form.get("codigo") or excel_txt_mod.CODIGO_PADRAO).strip()
+    formato = request.form.get("historico") if request.form.get("historico") in excel_txt_mod.FORMATOS_HISTORICO else "manter"
     if request.method == "GET":
-        return render_template("ferramentas/excel_txt.html", codigo=codigo)
+        return render_template("ferramentas/excel_txt.html", codigo=codigo, formatos=excel_txt_mod.FORMATOS_HISTORICO,
+                               formato=formato)
     arquivo = request.files.get("arquivo")
     if not arquivo or not arquivo.filename:
         flash("Escolha uma planilha Excel.", "warning")
-        return render_template("ferramentas/excel_txt.html", codigo=codigo)
+        return render_template("ferramentas/excel_txt.html", codigo=codigo, formatos=excel_txt_mod.FORMATOS_HISTORICO,
+                               formato=formato)
     conteudo = arquivo.read()
     if not e_planilha(conteudo):
         flash("O arquivo escolhido não é uma planilha Excel (.xlsx ou .xls).", "danger")
-        return render_template("ferramentas/excel_txt.html", codigo=codigo)
+        return render_template("ferramentas/excel_txt.html", codigo=codigo, formatos=excel_txt_mod.FORMATOS_HISTORICO,
+                               formato=formato)
     if not codigo.isdigit():
         flash("O código deve ter apenas números.", "danger")
-        return render_template("ferramentas/excel_txt.html", codigo=codigo)
+        return render_template("ferramentas/excel_txt.html", codigo=codigo, formatos=excel_txt_mod.FORMATOS_HISTORICO,
+                               formato=formato)
     try:
-        txt, linhas = excel_txt_mod.converter(conteudo, codigo=codigo)
+        txt, linhas = excel_txt_mod.converter(conteudo, codigo=codigo, historico_formato=formato)
     except excel_txt_mod.ErroPlanilha as e:
         flash(str(e), "danger")
-        return render_template("ferramentas/excel_txt.html", codigo=codigo)
+        return render_template("ferramentas/excel_txt.html", codigo=codigo, formatos=excel_txt_mod.FORMATOS_HISTORICO,
+                               formato=formato)
     resposta = send_file(BytesIO(txt), as_attachment=True,
                          download_name=f"{_nome_saida(arquivo.filename, 'lancamentos')}.txt", mimetype="text/plain")
     resposta.headers["X-Linhas"] = str(linhas)

@@ -133,3 +133,23 @@ def test_ignora_abas_ocultas_e_cabecalho_descricao_debito():
     txt, n = converter(buf.getvalue())
     assert txt == ("1,11/05/2026,1653,842,87.82,1006,Tarifa,,0\r\n"
                    "2,29/05/2026,842,3530,2370,1006,Transferência Striker Bar BB,,0\r\n").encode("cp1252")
+
+
+def test_formato_do_historico(client):
+    from app.excel_txt import formatar_historico
+    assert formatar_historico("pagamento de fornecedor ref nf 1234", "titulo") == "Pagamento de Fornecedor Ref NF 1234"
+    assert formatar_historico("PIX ENVIADO PARA JOÃO DA SILVA", "titulo") == "PIX Enviado para João da Silva"
+    assert formatar_historico("conta de água/luz", "maiusculas") == "CONTA DE ÁGUA/LUZ"
+    assert formatar_historico("Texto Misto", "manter") == "Texto Misto"
+    assert "Primeira Letra de Cada Palavra" in client.get("/ferramentas/excel-txt").get_data(as_text=True)
+
+    def converter(formato):
+        r = client.post("/ferramentas/excel-txt", data={"arquivo": (BytesIO(_planilha()), "lanc.xlsx"), "codigo": "1006",
+                                                        "historico": formato}, content_type="multipart/form-data")
+        return r.data.decode("cp1252").splitlines()
+
+    titulo = converter("titulo")
+    assert titulo[1] == "2,03/01/2026,16,858,700,1006,Suprimento de Caixa,,219"
+    assert titulo[0].endswith(",IOF,,0") and "Pagamento de FGTS Ref. 12/2017" in titulo[5]
+    assert converter("maiusculas")[1].endswith(",SUPRIMENTO DE CAIXA,,219")
+    assert converter("manter")[1].endswith(",SUPRIMENTO DE CAIXA,,219")  # padrão: como está na planilha

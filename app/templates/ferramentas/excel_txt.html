@@ -15,6 +15,18 @@
       <label class="form-label" for="codigo">Código (6º campo do TXT)</label>
       <input class="form-control" name="codigo" id="codigo" value="{{ codigo }}" inputmode="numeric" pattern="\d+" required>
     </div>
+    <div class="mb-3">
+      <label class="form-label d-block">Histórico</label>
+      {% for valor, rotulo in formatos.items() %}
+      <div class="form-check form-check-inline">
+        <input class="form-check-input" type="radio" name="historico" id="hist-{{ valor }}" value="{{ valor }}" {{ 'checked' if valor == formato }}>
+        <label class="form-check-label" for="hist-{{ valor }}">{{ rotulo }}</label>
+      </div>
+      {% endfor %}
+      <div class="form-text">Ex.: “pagamento de fornecedor ref nf 1234” → “Pagamento de Fornecedor Ref NF 1234” ou
+        “PAGAMENTO DE FORNECEDOR REF NF 1234”. Na primeira opção, palavras de ligação (de, da, do, e…) ficam minúsculas e
+        siglas (IOF, INSS, TED, PIX, NF, DARF…) continuam maiúsculas.</div>
+    </div>
     <div class="form-text">Cada lançamento vira uma linha <code>sequência,data,débito,crédito,valor,código,histórico,,participante</code>,
       por exemplo <code>1,02/01/2026,571,858,22.84,1006,IOF,,0</code>. Valores sem sinal de negativo, sem separador de milhar e com ponto decimal;
       vírgula no histórico vira ponto; participante vazio sai como 0.</div>
