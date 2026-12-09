@@ -149,7 +149,39 @@ def _colunas(linhas):
     return 0, {"data": 0, "debito": 1, "credito": 2, "historico": 3, "valor": 4, "participante": 5}
 
 
-def converter(conteudo, codigo=CODIGO_PADRAO):
+FORMATOS_HISTORICO = {"manter": "Como está na planilha", "titulo": "Primeira Letra de Cada Palavra Maiúscula",
+                      "maiusculas": "TUDO EM MAIÚSCULAS"}
+# no formato "Primeira Letra Maiúscula": palavras de ligação ficam minúsculas e siglas continuam maiúsculas
+_LIGACAO = {"a", "o", "as", "os", "e", "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos", "para", "por",
+            "pela", "pelo", "com", "sem", "ao", "aos", "à", "às", "ou", "s/", "p/", "c/"}
+_SIGLAS = {"IOF", "INSS", "ISS", "ISSQN", "PIS", "COFINS", "CSLL", "IRPJ", "IRRF", "IR", "FGTS", "ICMS", "IPI", "DARF",
+           "GPS", "DAS", "DCTF", "TED", "DOC", "PIX", "NF", "NFE", "NFS", "NFSE", "CTE", "CNPJ", "CPF", "CEF", "BB", "CDB",
+           "RDB", "LCI", "LCA", "DSR", "VR", "VT", "VA", "PLR", "EPP", "ME", "MEI", "S/A", "SA", "TAC", "CC", "IPTU",
+           "IPVA", "ITBI", "ITCMD", "RPA", "SIMPLES", "GNRE", "GRF", "GRFC", "DIRF", "TJ", "TRT", "SP", "RJ", "MG"}
+
+
+def formatar_historico(texto, formato):
+    if formato == "maiusculas":
+        return texto.upper()
+    if formato != "titulo":
+        return texto
+    palavras = texto.split(" ")
+    saida = []
+    for i, p in enumerate(palavras):
+        nucleo = p.strip(".:;-()/").upper()
+        if not p:
+            saida.append(p)
+        elif nucleo in _SIGLAS or any(c.isdigit() for c in p):
+            saida.append(p.upper())  # siglas e códigos (NF 1234, 13º) como estão, em maiúsculas
+        elif i > 0 and p.lower() in _LIGACAO:
+            saida.append(p.lower())
+        else:
+            # cada parte separada por / ou - ganha a inicial maiúscula (ex.: "Água/Luz")
+            saida.append(re.sub(r"[^\W\d_]+", lambda m: m[0][:1].upper() + m[0][1:].lower(), p))
+    return " ".join(saida)
+
+
+def converter(conteudo, codigo=CODIGO_PADRAO, historico_formato="manter"):
     """Planilha (.xlsx/.xls em bytes) -> (TXT em bytes, nº de lançamentos)."""
     try:
         aba, linhas = _linhas(conteudo)
@@ -172,7 +204,7 @@ def converter(conteudo, codigo=CODIGO_PADRAO):
             erros.append(f"linha {n}: valor inválido ({_texto(cel('valor')) or 'vazio'})")
             continue
         # a vírgula separa os campos do TXT: no histórico, vira ponto
-        historico = _texto(cel("historico")).replace(",", ".")
+        historico = formatar_historico(_texto(cel("historico")).replace(",", "."), historico_formato)
         participante = _texto(cel("participante")) or "0"
         saida.append(",".join([str(len(saida) + 1), data, _texto(cel("debito")), _texto(cel("credito")),
                                formatar_valor(valor), codigo, historico, "", participante]))
