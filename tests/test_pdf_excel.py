@@ -756,3 +756,45 @@ def test_contas_diferentes_e_pdf_comum_no_mesmo_arquivo(client):
     for n in resumos:
         ext = "Extrato " + n[len("Resumo "):]
         assert ext in nomes and f"'{ext}'!" in wb[n]["B4"].value
+
+
+def _pdf_bb_navegador():
+    """BB autoatendimento PJ impresso pelo navegador: cabeçalho "Dt. balancete" em duas linhas, código do
+    histórico separado do lote, lançamento com duas datas e cabeçalho/rodapé da impressão (dados fictícios)."""
+    doc = Documento("Extrato")
+    linhas = [
+        "04/12/2026, 08:59 Banco do Brasil", "Visualizar Pix agrupados",
+        "Consultas - Extrato de conta corrente 04/12/2026 08:59:41", "Cliente - Conta atual", "Agência 1234-5",
+        "Conta corrente 9999-1 EMPRESA TESTE LTDA", "Período do", "de 01 / 11 / 2026 até 30 / 11 / 2026", "extrato",
+        "Lançamentos", "Dt. Dt.", "Ag. origem Lote Histórico Documento Valor R$ Saldo", "balancete movimento",
+        "30/10/2026 0000 00000 000 Saldo Anterior 1.000,00 C",
+        "03/11/2026 3062 99015 870 Transferência recebida 553.062.000.018.180 500,00 C",
+        "03/11 08:43 CLIENTE BOM LTDA",
+        "30/10/2026 03/11/2026 0000 12378 619 Devolução Juros-Lim Esp 511.057.727 10,00 C",
+        "dias sem juros",
+        "03/11/2026 0000 13105 109 Pagamento de Boleto 110.302 200,00 D 1.310,00 C",
+        "FORNECEDOR XYZ LTDA",
+        "https://autoatendimento2.bb.com.br/apf-apj-autoatendimento/index.html 1/2",
+        "04/11/2026 0000 13105 144 Pix - Enviado 110.306 110,00 D 1.200,00 C",
+        "04/11 09:06 PRESTADOR DE SERVICO",
+        "30/11/2026 0000 00000 999 S A L D O 1.200,00 C",
+        "------------------------------------------------",
+    ]
+    for i, l in enumerate(linhas):
+        doc.texto(40, 40 + i * 14, l, 9)
+    return doc.gerar()
+
+
+def test_extrato_bb_impresso_pelo_navegador(client):
+    wb = _converte(client, _pdf_bb_navegador(), "bb_navegador.pdf")
+    assert wb.sheetnames == ["Resumo", "Extrato"]
+    ws = wb["Extrato"]
+    assert "Banco do Brasil ag. 1234-5 c/c 9999-1" in ws["A1"].value and "01/11/2026 a 30/11/2026" in ws["A2"].value
+    cab = [c.value for c in ws[4]]
+    linhas = [[c.value for c in row] for row in ws.iter_rows(min_row=6, max_row=9)]
+    hist, fav, ent, sai = (cab.index(n) for n in ("Histórico (banco)", "Favorecido / Detalhe", "Entrada (R$)", "Saída (R$)"))
+    assert [l[hist] for l in linhas] == ["Transferência recebida", "Devolução Juros-Lim Esp", "Pagamento de Boleto",
+                                         "Pix - Enviado"]
+    assert linhas[0][fav] == "CLIENTE BOM LTDA" and linhas[2][fav] == "FORNECEDOR XYZ LTDA"  # rodapé da página fora
+    assert linhas[1][0].day == 3  # duas datas: vale a do movimento
+    assert [l[ent] for l in linhas] == [500, 10, None, None] and [l[sai] for l in linhas] == [None, None, 200, 110]

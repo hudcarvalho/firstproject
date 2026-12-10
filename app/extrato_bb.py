@@ -9,16 +9,21 @@ from datetime import datetime
 
 from .extrato_planilha import Extrato, Movimento, sem_acento, valor
 
-_LINHA = re.compile(r"^(?P<data>\d{2}/\d{2}/\d{4}) (?P<ag>\d{4}) (?P<lote>\d+) (?P<resto>.+?) "
+# Dt. balancete [Dt. movimento, quando diferente] | ag. origem | lote [código do histórico] | histórico…
+_LINHA = re.compile(r"^(?P<data>\d{2}/\d{2}/\d{4})(?: (?P<mov>\d{2}/\d{2}/\d{4}))? (?P<ag>\d{4}) (?P<lote>\d+)"
+                    r"(?: (?P<cod>\d{3}))? (?P<resto>.+?) "
                     r"(?P<valor>[\d.]+,\d{2}) (?P<vcd>[CD])(?: (?P<saldo>[\d.]+,\d{2}) (?P<scd>[CD]))?$")
 _FIM = ("------", "Transação efetuada", "Serviço de Atendimento", "Para deficientes")
+# cabeçalho/rodapé da impressão pelo navegador (data e hora da impressão, endereço da página, "1/15")
+_IMPRESSAO = re.compile(r"^(\d{2}/\d{2}/\d{4}, \d{2}:\d{2} Banco do Brasil|https?://|Visualizar Pix agrupados$)")
 
 
 def e_extrato_bb(pdf):
     if not pdf.pages:
         return False
     texto = pdf.pages[0].extract_text() or ""
-    return "Extrato de conta corrente" in texto and "Dt. balancete" in texto
+    # o cabeçalho "Dt. balancete" pode vir partido em duas linhas ("Dt. Dt." / "balancete movimento")
+    return "Extrato de conta corrente" in texto and "Dt." in texto and "balancete" in texto
 
 
 def _sinal(v, cd):
@@ -37,6 +42,10 @@ def _tipo(hist, credito, detalhe=""):
         return "Recebimento PIX/TED"
     if h.startswith("PIX - ENVIADO") or h.startswith("PIX ENVIADO") or h.startswith("PIX - AGENDADO"):
         return "PIX enviado"
+    if "CONSORCIO" in h:
+        return "Consórcio"
+    if "DEVOLVID" in h and credito:  # ex.: "Boleto devolvido" (estorno de pagamento)
+        return "Outras entradas"
     if h.startswith("TED") or h.startswith("DOC"):
         return "Recebimento PIX/TED" if credito else "TED/DOC enviado"
     if h.startswith("TRANSF"):
@@ -79,7 +88,7 @@ def ler(pdf):
     m = re.search(r"Conta corrente\s+([\d]+-[\dXx])\s*(.*)", texto)
     if m:
         ex.conta, ex.empresa = m[1], m[2].strip()
-    m = re.search(r"Período do extrato de ([\d /]+?) até ([\d /]+)", texto)
+    m = re.search(r"de (\d{2} ?/ ?\d{2} ?/ ?\d{4}) até (\d{2} ?/ ?\d{2} ?/ ?\d{4})", texto)
     if m:
         ex.inicio = datetime.strptime(m[1].replace(" ", ""), "%d/%m/%Y").date()
         ex.fim = datetime.strptime(m[2].replace(" ", ""), "%d/%m/%Y").date()
@@ -91,6 +100,8 @@ def ler(pdf):
         linha = linha.strip()
         if linha.startswith(_FIM):
             atual = None
+            continue
+        if _IMPRESSAO.match(linha):
             continue
         m = _LINHA.match(linha)
         if not m:
@@ -106,7 +117,8 @@ def ler(pdf):
         h = sem_acento(hist).replace(" ", "")
         lanc = _sinal(m["valor"], m["vcd"])
         saldo = _sinal(m["saldo"], m["scd"]) if m["saldo"] else None
-        dia = datetime.strptime(m["data"], "%d/%m/%Y").date()
+        # com duas datas (balancete anterior e movimento), vale o dia em que entrou na conta (movimento)
+        dia = datetime.strptime(m["mov"] or m["data"], "%d/%m/%Y").date()
         if h.startswith("SALDOANTERIOR"):
             ex.saldo_anterior, ex.data_saldo_anterior = lanc if saldo is None else saldo, dia
             atual = None
