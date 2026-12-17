@@ -55,7 +55,9 @@ def test_blocos_m_e_n(app):
     # Parte B: abertura (12.2024) e prejuízo do ano (2025)
     assert "|M010|12.2024|PREJUIZO FISCAL REF. 2024|31122024|1.000||I|50000,00|D||" in ls
     assert "|M010|12.2024|BASE NEGATIVA REF. 2024|31122024|1.003||C|40000,00|D||" in ls
-    assert "|M010|2025|PREJUÍZO FISCAL DO EXERCÍCIO DE 2025|31122025|1.000||I|0|D||" in ls
+    # a conta do prejuízo de 2025 nasce no 1º trimestre (primeiro prejuízo): data 31/03/2025
+    assert "|M010|2025|PREJUÍZO FISCAL DO EXERCÍCIO DE 2025|31032025|1.000||I|0|D||" in ls
+    assert "|M010|2025|BASE NEGATIVA DO EXERCÍCIO DE 2025|31032025|1.003||C|0|D||" in ls
     # T01: prejuízo vai para a conta 2025 (M410) e a base sai negativa no bloco N
     t1 = "|M030|01012025|31032025|T01|"
     assert _linha(ls, "|M300|2|", t1) == "|M300|2|Lucro Líquido Antes do IRPJ|L||-10000,00||"
