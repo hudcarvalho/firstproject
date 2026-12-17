@@ -261,3 +261,28 @@ def test_clientes_que_nao_estao_na_planilha(client, app):
     with app.app_context():
         ativo = {e.razao_social: e.ativo for e in Empresa.query}
         assert ativo == {"ALFA": True, "BETA": False, "GAMA": True, "DELTA": False}
+
+
+def test_exportar_trocar_responsavel_e_importar_de_volta(client, app):
+    """A planilha de "Exportar Excel" (coluna "Resp. Contábil") volta pela importação e troca o responsável."""
+    from app.models import Modulo
+    token = _enviar(client, _xlsx([[1, "EMPRESA UM LTDA", C1, "", "PRESUMIDO", "NOVO", ""]])).split("/")[-1]
+    client.post(f"/importar/{token}/confirmar", data={})
+    with app.app_context():
+        eid = Empresa.query.one().id
+    r = client.post("/empresas/exportar", data={"ids": str(eid)})
+    wb = openpyxl.load_workbook(io.BytesIO(r.data))
+    ws = wb.active
+    cab = [c.value for c in ws[1]]
+    assert "Resp. Contábil" in cab
+    ws.cell(2, cab.index("Resp. Contábil") + 1, "Dirceu")
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    token = _enviar(client, buf).split("/")[-1]
+    client.post(f"/importar/{token}/confirmar", data={"existentes": "tudo"})
+    with app.app_context():
+        e = db.session.get(Empresa, eid)
+        contabil = Modulo.query.filter_by(codigo="contabil").one()
+        assert e.controle(contabil).responsavel.nome.lower() == "dirceu"
+        assert e.regime.nome == "Lucro Presumido" and e.razao_social == "EMPRESA UM LTDA"  # o resto não muda
