@@ -55,9 +55,8 @@ def test_blocos_m_e_n(app):
     # Parte B: abertura (12.2024) e prejuízo do ano (2025)
     assert "|M010|12.2024|PREJUIZO FISCAL REF. 2024|31122024|1.000||I|50000,00|D||" in ls
     assert "|M010|12.2024|BASE NEGATIVA REF. 2024|31122024|1.003||C|40000,00|D||" in ls
-    # a conta do prejuízo de 2025 nasce no 1º trimestre (primeiro prejuízo): data 31/03/2025
-    assert "|M010|2025|PREJUÍZO FISCAL DO EXERCÍCIO DE 2025|31032025|1.000||I|0|D||" in ls
-    assert "|M010|2025|BASE NEGATIVA DO EXERCÍCIO DE 2025|31032025|1.003||C|0|D||" in ls
+    assert "|M010|2025|PREJUÍZO FISCAL DO EXERCÍCIO DE 2025|31122025|1.000||I|0|D||" in ls
+    assert "|M010|2025|BASE NEGATIVA DO EXERCÍCIO DE 2025|31122025|1.003||C|0|D||" in ls
     # T01: prejuízo vai para a conta 2025 (M410) e a base sai negativa no bloco N
     t1 = "|M030|01012025|31032025|T01|"
     assert _linha(ls, "|M300|2|", t1) == "|M300|2|Lucro Líquido Antes do IRPJ|L||-10000,00||"
@@ -124,3 +123,19 @@ def test_download(client, app):
                     content_type="multipart/form-data")
     assert r.status_code == 200 and "ECF77_com_LALUR.txt" in r.headers["Content-Disposition"]
     assert b"|M300|175|LUCRO REAL|" in r.data
+
+
+def test_confere_resultado_do_bloco_l(app):
+    """Trimestre de prejuízo: o lucro do LALUR tem de bater com o resultado contábil (L300), senão o PVA recusa."""
+    import pytest
+    eid = _empresa(app)
+    base = _ecf_sem_lalur().decode("latin-1")
+    bloco_l = ("|L030|01012025|31032025|T01|\r\n|L300|3.01|Receitas|A|2|04|3|5000,00|C|\r\n"
+               "|L300|3.02|Despesas|A|2|04|3|{desp}|D|\r\n|L990|")
+    for desp, ok in (("15000,00", True), ("14999,97", False)):
+        conteudo = base.replace("|L990|", bloco_l.format(desp=desp)).encode("latin-1")
+        if ok:
+            assert _gerar(app, eid, conteudo)
+        else:
+            with app.app_context(), pytest.raises(ecf_lalur.ErroECF, match="1º trimestre: LALUR -10.000,00"):
+                ecf_lalur.gerar(conteudo, db.session.get(Empresa, eid))
