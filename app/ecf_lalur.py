@@ -112,12 +112,6 @@ class ParteB:
         return baixas
 
 
-def _fim_periodo(ano, periodo):
-    """DDMMAAAA do último dia do trimestre (periodo 1-4) ou do ano (0)."""
-    fim = {1: "3103", 2: "3006", 3: "3009", 4: "3112", 0: "3112"}[periodo]
-    return f"{fim}{ano}"
-
-
 def _desc_conta(tributo, ano, abertura):
     if tributo == "I":
         return f"PREJUIZO FISCAL REF. {ano}" if abertura else f"PREJUÍZO FISCAL DO EXERCÍCIO DE {ano}"
@@ -163,9 +157,7 @@ def _simular(empresa, ano):
             antes = {c.codigo: c.saldo for c in partes[t].contas}
             tri.baixas[t] = partes[t].compensar(trib.compensacao)
             if trib.gerado:
-                # a conta do prejuízo do ano nasce no período do primeiro prejuízo: a data dela é o fim desse
-                # período (o PVA exige que a conta "do próprio período" seja desse período)
-                c = partes[t].conta(str(a.ano), _desc_conta(t, a.ano, False), _fim_periodo(a.ano, a.periodo))
+                c = partes[t].conta(str(a.ano), _desc_conta(t, a.ano, False), f"3112{a.ano}")
                 c.saldo += trib.gerado
                 tri.gerado[t] = (c, trib.gerado)
             if a.ano == ano:
@@ -265,6 +257,40 @@ def _rotulo_trimestre(n):
     return f"{n}° TRIMESTRE"
 
 
+def _resultado_bloco_l(linhas):
+    """Resultado contábil (L300, contas analíticas) por período: {"T01": Decimal}."""
+    res, periodo = {}, None
+    for l in linhas:
+        c = l.split("|")
+        if c[1] == "L030":
+            periodo = c[4]
+        elif c[1] == "L300" and periodo and len(c) > 9 and c[4] == "A":
+            v = Decimal(c[8].replace(".", "").replace(",", ".") or "0")
+            res[periodo] = res.get(periodo, ZERO) + (v if c[9] == "C" else -v)
+    return res
+
+
+def _conferir_resultado(linhas, por_periodo):
+    """Nos trimestres sem IRPJ/CSLL devidos, o lucro antes do IRPJ/CSLL do LALUR tem de ser o resultado do bloco L
+    (o PVA confere o prejuízo da Parte B com a contabilidade)."""
+    resultado = _resultado_bloco_l(linhas)
+    erros = []
+    for p, tri in por_periodo.items():
+        d = tri.d
+        if p not in resultado or d.csll_devida or d.irpj_normal or d.irpj_adicional:
+            continue
+        if abs(resultado[p] - d.apuracao.lucro_antes) >= Decimal("0.01"):
+            erros.append(f"{p[-1]}º trimestre: LALUR {_brl(d.apuracao.lucro_antes)}, contabilidade (bloco L) "
+                         f"{_brl(resultado[p])}")
+    if erros:
+        raise ErroECF("O lucro antes do IRPJ/CSLL do LALUR não bate com o resultado da contabilidade — "
+                      + "; ".join(erros) + ". Corrija a apuração no LALUR e gere de novo.")
+
+
+def _brl(v):
+    return f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def gerar(conteudo, empresa):
     """TXT da ECF (bytes) -> TXT completo com os blocos M e N (bytes)."""
     linhas, cab, periodos = ler_txt(conteudo)
@@ -282,6 +308,7 @@ def gerar(conteudo, empresa):
         raise ErroECF("Faltam no LALUR do sistema as apurações de " + ", ".join(
             f"{p[-1]}º trimestre" for p in faltam) + f" de {ano} (lucro antes do IRPJ/CSLL).")
     datas = {l.split("|")[4]: (l.split("|")[2], l.split("|")[3]) for l in linhas if l.startswith("|M030|")}
+    _conferir_resultado(linhas, por_periodo)
 
     # --- bloco M
     m = ["|M001|0|"]
