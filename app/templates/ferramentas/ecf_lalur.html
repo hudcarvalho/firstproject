@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}LALUR na ECF{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Levar o LALUR para a ECF</h1>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width: 760px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label" for="empresa">Empresa</label>
+      <select class="form-select" name="empresa" id="empresa" required>
+        <option value="">Escolha a empresa…</option>
+        {% for e in empresas %}<option value="{{ e.id }}" {{ 'selected' if e.id == escolhida }}>{{ (e.codigo ~ ' — ') if e.codigo }}{{ e.razao_social }}</option>{% endfor %}
+      </select>
+      <div class="form-text">Empresas do Lucro Real. O CNPJ da empresa precisa ser o mesmo do arquivo.</div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="arquivo">TXT da ECF gerado pelo sistema contábil (sem o LALUR)</label>
+      <input class="form-control" type="file" name="arquivo" id="arquivo" accept=".txt,.TXT" required>
+    </div>
+    <p class="small text-muted mb-2">O sistema devolve o mesmo arquivo com o e-Lalur e o e-Lacs (bloco M) e o cálculo do IRPJ e da CSLL
+      (bloco N) preenchidos a partir das apurações do LALUR da empresa, pronto para importar no programa da ECF (PVA).
+      Lucro Real trimestral. O arquivo é processado na hora e não fica guardado no sistema.</p>
+    <ul class="small text-muted mb-0">
+      <li>Parte B: o saldo de abertura vira a conta <strong>12.AAAA</strong> e o prejuízo de cada ano a conta <strong>AAAA</strong>;
+        a compensação usa primeiro a conta mais antiga.</li>
+      <li>A CSLL do período entra como adição na Parte A do IRPJ; as demais adições e exclusões entram como “Outras adições”
+        (92.01) e “Outras exclusões” (167.01) — se precisar, ajuste a linha no PVA.</li>
+      <li>Retenções informadas na apuração entram como IRRF (N630, linha 20) e CSLL retida (N670, linha 17).</li>
+    </ul>
+  </div>
+  <div class="card-footer"><button class="btn btn-success">Gerar ECF com o LALUR</button></div>
+</form>
+{% endblock %}

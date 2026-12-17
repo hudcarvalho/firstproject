@@ -117,3 +117,36 @@ def _converter_varios(enviados):
     resposta.headers["X-Arquivos"], resposta.headers["X-Linhas"] = str(n), str(linhas)
     resposta.headers["X-OCR"] = str(info.get("ocr", 0))
     return resposta
+
+
+@bp.route("/ecf-lalur", methods=["GET", "POST"])
+def ecf_lalur():
+    """TXT da ECF do sistema contábil (sem o LALUR) -> mesmo TXT com os blocos M e N preenchidos a partir
+    das apurações do LALUR da empresa escolhida. O arquivo não fica guardado no sistema."""
+    from flask import Response
+
+    from . import acesso
+    from . import ecf_lalur as ecf
+    from .models import Empresa, LalurApuracao, db
+
+    com_lalur = {eid for (eid,) in db.session.query(LalurApuracao.empresa_id).distinct()}
+    empresas = [e for e in acesso.filtrar(Empresa.query.filter_by(ativo=True)).order_by(Empresa.razao_social)
+                if e.lucro_real or e.id in com_lalur]
+    escolhida = request.values.get("empresa", type=int)
+    if request.method == "POST":
+        empresa = db.session.get(Empresa, escolhida or 0)
+        arquivo = request.files.get("arquivo")
+        if empresa is None or not acesso.pode(empresa.id):
+            flash("Escolha a empresa.", "warning")
+        elif not arquivo or not arquivo.filename:
+            flash("Escolha o arquivo TXT da ECF.", "warning")
+        else:
+            try:
+                conteudo = ecf.gerar(arquivo.read(), empresa)
+            except ecf.ErroECF as e:
+                flash(str(e), "danger")
+            else:
+                nome = _nome_saida(arquivo.filename, "ECF")
+                return Response(conteudo, mimetype="text/plain",
+                                headers={"Content-Disposition": f'attachment; filename="{nome}_com_LALUR.txt"'})
+    return render_template("ferramentas/ecf_lalur.html", empresas=empresas, escolhida=escolhida)

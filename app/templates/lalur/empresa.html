@@ -96,24 +96,5 @@
   </div>
 </form>
 
-<form method="post" action="{{ url_for('lalur.ecf', id=empresa.id, ano=ano) }}" enctype="multipart/form-data" class="card mt-4" style="max-width: 760px">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <div class="card-header"><strong>Levar o LALUR para a ECF</strong></div>
-  <div class="card-body">
-    <p class="small text-muted mb-2">Envie o TXT da ECF gerado pelo sistema contábil (sem o LALUR). O sistema devolve o mesmo arquivo
-      com o e-Lalur e o e-Lacs (bloco M) e o cálculo do IRPJ e da CSLL (bloco N) preenchidos a partir das apurações acima,
-      pronto para importar no programa da ECF (PVA). Lucro Real trimestral.</p>
-    <ul class="small text-muted mb-3">
-      <li>Parte B: o saldo de abertura vira a conta <strong>12.AAAA</strong> e o prejuízo de cada ano a conta <strong>AAAA</strong>;
-        a compensação usa primeiro a conta mais antiga.</li>
-      <li>A CSLL do período entra como adição na Parte A do IRPJ; as demais adições e exclusões entram como “Outras adições”
-        (92.01) e “Outras exclusões” (167.01) — se precisar, ajuste a linha no PVA.</li>
-      <li>Retenções informadas na apuração entram como IRRF (N630, linha 20) e CSLL retida (N670, linha 17).</li>
-    </ul>
-    <div class="d-flex flex-wrap gap-2 align-items-center">
-      <input type="file" class="form-control w-auto" name="arquivo" accept=".txt,.TXT" required>
-      <button class="btn btn-success">Gerar ECF com o LALUR</button>
-    </div>
-  </div>
-</form>
+<p class="small mt-3"><a href="{{ url_for('ferramentas.ecf_lalur', empresa=empresa.id) }}">Levar o LALUR para a ECF (Ferramentas → LALUR na ECF) →</a></p>
 {% endblock %}
