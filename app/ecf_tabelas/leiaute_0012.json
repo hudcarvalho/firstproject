@@ -1,0 +1,5481 @@
+{
+"leiaute": "0012",
+"ano": 2025,
+"origem": "tabelas dinâmicas da ECF (leiaute 12) exportadas pelo PVA",
+"registros": {
+"M300": [
+{
+"codigo": "1",
+"descricao": "ATIVIDADE GERAL",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "2",
+"descricao": "Lucro Líquido Antes do IRPJ",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "5",
+"descricao": "ADIÇÕES",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "6",
+"descricao": "Provisões ou perdas estimadas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "7",
+"descricao": "Custos não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8",
+"descricao": "Despesas não necessárias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.01",
+"descricao": "Realização de ativos indedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.11",
+"descricao": "PRONAC - despesa operacional - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.12",
+"descricao": "Pesquisas científicas e tecnológicas - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.13",
+"descricao": "Doações a entidades civis - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.14",
+"descricao": "Doações a instituições de ensino e pesquisa - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.15",
+"descricao": "Vale cultura - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.16",
+"descricao": "Planos de poupança e investimento - PAIT - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.18",
+"descricao": "Fundo de aposentadoria individual - FAPI - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.25",
+"descricao": "Despesas de aluguéis - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.30",
+"descricao": "Despesas com alimentação de sócios, acionistas e administradores",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.35",
+"descricao": "Despesas com propaganda - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.40",
+"descricao": "Despesas financeiras - lucros e/ou dividendos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.45",
+"descricao": "Doações",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.50",
+"descricao": "Furto",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.55",
+"descricao": "Despesas com bens não intrinsecamente relacionados com a produção ou comercialização",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.60",
+"descricao": "Multas por infrações fiscais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.65",
+"descricao": "Multas impostas por transgressões de leis de natureza não tributária",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.70",
+"descricao": "Pagamentos sem causa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.75",
+"descricao": "Remuneração de sócios, diretores, administradores, titulares de empresas individuais e conselheiros fiscais e consultivos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.80",
+"descricao": "Remuneração indireta a administradores e terceiros",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.85",
+"descricao": "Royalties e assistência técnica, científica e administrativa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.90",
+"descricao": "Serviços assistenciais e benefícios previdenciários a empregados e dirigentes - contribuições não compulsórias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.95",
+"descricao": "Serviços assistenciais e benefícios previdenciários a empregados e dirigentes - excesso em relação ao limite",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.97",
+"descricao": "Pagamentos efetuados a sociedade simples",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "9",
+"descricao": "Contribuição Social Sobre o Lucro Líquido - CSLL",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.05",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - resultado positivo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.10",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - parcela do ajuste do valor do investimento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.15",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados por coligada no exterior",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.20",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - resultado da coligada",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.25",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - resultado da coligada no caso de descumprimento do art. 81 da Lei nº 12.973/2014",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.30",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.35",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados no caso de encerramento de atividades das filiais, sucursais ou investidas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.40",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados no caso de absorção de patrimônio das filiais, sucursais ou investidas por empresa sediada no exterior",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.45",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados no caso de alienação do patrimônio da filial ou sucursal ou alienação de participação societária das investidas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.50",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - investimentos não avaliados pela equivalência patrimonial que tenham sido excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.55",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.60",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - perdas incorridas em operações no exterior e reconhecidas nos resultados da pessoa jurídica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "12",
+"descricao": "Ajustes decorrentes de métodos de preços de transferência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "13",
+"descricao": "Regras de subcapitalização - ajustes decorrentes de empréstimos com pessoa física ou jurídica, vinculada, residente ou domiciliada no exterior, não constituída em país ou dependência com tributação favorecida ou sob regime fiscal privilegiado",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "13.05",
+"descricao": "Regras de subcapitalização - ajustes decorrentes de empréstimos com pessoa física ou jurídica residente, domiciliada ou constituída no exterior, em país ou dependência com tributação favorecida ou sob regime fiscal privilegiado",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "13.10",
+"descricao": "Crédito presumido apurado com base em créditos decorrentes de diferenças temporárias oriundos de provisões para créditos de liquidação duvidosa (Art. 6º, da Lei nº 12.838/2013)",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "14",
+"descricao": "Pagamento a pessoas situadas em país com tributação favorecida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "15",
+"descricao": "Variação cambial ativa - regra geral - operações liquidadas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16",
+"descricao": "Variação cambial passiva - regra geral - valor evidenciado no registro L300 de acordo com o regime de competência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.05",
+"descricao": "Variação cambial - mudança de regime de caixa para competência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.10",
+"descricao": "Variação cambial sobre juros a apropriar decorrentes de ajuste a valor presente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.15",
+"descricao": "Variação cambial - redução nas receitas financeiras decorrentes de ajuste a valor presente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.20",
+"descricao": "Variação cambial - aumento nas despesas financeiras decorrentes de ajuste a valor presente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.05",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - contrapartida por redução no valor de patrimônio líquido reconhecida no resultado",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.10",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - ganho proveniente de compra vantajosa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.15",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - ganho proveniente de compra vantajosa - incorporação, fusão e cisão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.20",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.25",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.30",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill - incoporação, fusão ou cisão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.35",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.40",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia - incorporação, fusão ou cisão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.45",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia - incorporação, fusão ou cisão - quotas fixas mensais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.50",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - perda reconhecida no resultado por variação na porcentagem de participação no capital social",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.55",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho com base no valor justo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.60",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho decorrente do excesso do valor justo dos ativos líquidos da investida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.65",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - perda com base no valor justo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.70",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.75",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.80",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva do goodwill",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.85",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa do goodwill",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.90",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução positiva da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.95",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.951",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - ganho - realização de ativo da investida ou liquidação ou baixa do passivo da investida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.952",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - ganho - alienação ou liquidação da participação societária",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.953",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho - realização de ativo da investida ou lioquidação ou baixa do passivo da investida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.954",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho - alienação ou liquidação da participação societária",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.955",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida não controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.956",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - não registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.957",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.958",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida - não controlado por subconta - não registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.959",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida - não controlado por subconta - registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.960",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - realização da mais-valia integrante do custo do bem ou direito que lhe deu causa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.961",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva de mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.962",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - contrapartida da redução da variação positiva do ágio por rentabilidade futura",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.963",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.964",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - perda decorrente da participação societária anterior com base no valor justo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.965",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.966",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - contrapartida da redução da variação positiva do ágio por rentabilidade futura",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.967",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.968",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - regra de transição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.969",
+"descricao": "Combinação de negócios, exceto investimento avaliado pelo valor de patrimônio líquido - contrapartida da redução do ágio por rentabilidade futura",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.970",
+"descricao": "Combinação de negócios, exceto investimento avaliado pelo valor de patrimônio líquido",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.971",
+"descricao": "Resultados positivos não realizados nas operações intercompanhias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.972",
+"descricao": "Resultados negativos não realizados nas operações intercompanhias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "20",
+"descricao": "Excesso de juros sobre o capital próprio pagos ou creditados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "21",
+"descricao": "Juros sobre o capital próprio auferidos - não contabilizados como receita",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "23",
+"descricao": "Dispêndios em pesquisa científica e tecnológica e de inovação tecnológica por ICT ou entidades científicas e tecnológicas privadas, sem fins lucrativos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "24",
+"descricao": "Dispêndios com pesquisa tecnológica e desenvolvimento de inovação tecnológica - reversão da amortização/depreciação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "25",
+"descricao": "Realização de reserva de reavaliação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "28",
+"descricao": "Prêmios da emissão de debêntures - destinação diversa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "29",
+"descricao": "Doações e subvenções para investimento - destinação diversa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "29.05",
+"descricao": "Doações e subvenções - art. 30, § 2º, da Lei nº 12.350/2010",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "29.10",
+"descricao": "Doações e subvenções - art. 30, § 1º, da Lei nº 12.350/2010",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "30",
+"descricao": "Realização de receitas originárias de planos de benefícios administrados por entidades fechadas de previdência complementar",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "31",
+"descricao": "Remuneração da prorrogação da licença-maternidade",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "32",
+"descricao": "Despesas e custos com pesquisa e desenvolvimento de produtos e processos inovadores em empresas e entidades nacionais realizados com recursos de subvenções governamentais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "33",
+"descricao": "Despesas e custos com remuneração de pesquisadores empregados em atividades de inovação tecnológica em empresas no país realizados com recursos de subvenções governamentais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "34",
+"descricao": "Impostos e contribuições com exigibilidade suspensa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "35",
+"descricao": "Resultados negativos com atos cooperativos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "35.05",
+"descricao": "Juros sobre o capital integralizado pelas cooperativas a seus associadas que excederem 12% ao ano",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "36",
+"descricao": "Custos e despesas vinculados às receitas da atividade imobiliária tributadas pelo RET",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "36.10",
+"descricao": "Custos e despesas vinculados às receitas da atividade de construção no âmbito do PMCMV tributadas pelo RET",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "37",
+"descricao": "Custos e despesas vinculados às receitas da atividade de construção no âmbito do PMCMV",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "38",
+"descricao": "Custos e despesas vinculados às receitas da atividade de construção ou reforma de estabelecimentos de educação infantil",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "39",
+"descricao": "Parcela dos lucros de contratos de construção por empreitada ou fornecimento, celebrados com pessoa jurídica de direito público",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "40",
+"descricao": "Aporte do poder público",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "40.05",
+"descricao": "Aporte do poder público - saldo remanescente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "40.10",
+"descricao": "Aporte do poder público - ainda não adicionado, no caso de extinção da concessão antes do advento do termo contratural",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "41",
+"descricao": "Participações nos resultados não dedutíveis - debêntures e empregados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "41.05",
+"descricao": "Participações nos resultados não dedutíveis - administradores e dirigentes",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "42",
+"descricao": "Incentivo fiscal - amortização acelerada incentivada - ativo intangível vinculado à pesquisa tecnológica e ao desenvolvimento de inovação tecnológica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "42.05",
+"descricao": "Incentivo fiscal - depreciação acelerada incentivada - inovação tecnológica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "42.10",
+"descricao": "Incentivo fiscal - depreciação ou amortização acelerada incentivada - pesquisa e desenvolvimento tecnológico",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "42.15",
+"descricao": "Incentivo fiscal - gastos com desenvolvimento de inovação tecnológica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "42.20",
+"descricao": "Incentivo fiscal - microempresa e EPP - pesquisa e inovação tecnológica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "43",
+"descricao": "Incentivo fiscal - depreciação acelerada incentivada - SUDENE",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "43.01",
+"descricao": "Incentivo fiscal - depreciação acelerada incentivada - SUDAM",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "43.05",
+"descricao": "Incentivo fiscal - depreciação ou amortização acelerada incentivada - alienação ou baixa de ativo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "47",
+"descricao": "Incentivo fiscal - depreciação acelerada incentivada - veículos automóveis para transporte de mercadorias e vagões, locomotivas, locotratores e tênderes",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "49",
+"descricao": "Incentivo fiscal - depreciação acelerada - máquinas, equipamentos, aparelhos e instrumentos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "50",
+"descricao": "Incentivo fiscal - depreciação/amortização acelerada incentivada - demais hipóteses de reversão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "50.05",
+"descricao": "Incentivo fiscal - depreciação/amortização acelerada incentivada - máquinas, os equipamentos, os aparelhos e os instrumentos do ativo não circulante classificados como imobilizados e sujeitos a desgaste pelo uso, por causas naturais ou por obsolescência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "51",
+"descricao": "Perdas incorridas no mercado de renda variável no período de apuração, exceto day-trade",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "52",
+"descricao": "Perdas em operações day-trade no período de apuração",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "52.05",
+"descricao": "Operações realizadas em mercados de liquidação futura - resultados negativos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "52.10",
+"descricao": "Operações realizadas em mercados de liquidação futura - resultados positivos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53",
+"descricao": "Arrendamento mercantil - PJ arrendatária - depreciação, amortização e exaustão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53.05",
+"descricao": "Arrendamento mercantil - PJ arrendatária - depreciação, amortização e exaustão apropriado como custo de produção",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53.10",
+"descricao": "Arrendamento mercantil - PJ arrendatária - contrato não tipificado como arrendamento mercantil financeiro",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53.15",
+"descricao": "Arrendamento mercantil - PJ  arrendadora - não disciplinado pela Lei nº 6.099/74 - resultado proporcional ao valor da contrapestação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54",
+"descricao": "Arrendamento mercantil - PJ  arrendadora - não disciplinado pela Lei nº 6.099/74 - ajustes decorrentes da neutralização dos novos métodos e critérios contábeis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54.05",
+"descricao": "Arrendamento mercantil - PJ arrendadora - contrato não tipificado como arrendamento mercantil financeiro - resultado proporcional ao valor da contrapestação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54.10",
+"descricao": "Arrendamento mercantil - PJ arrendadora - contrato não tipificado como arrendamento mercantil financeiro - Ajustes decorrentes da neutralização dos novos métodos e critérios contábeis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54.15",
+"descricao": "Arrendamento mercantil - PJ arrendadora - valor residual",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55",
+"descricao": "Arrendamento mercantil - PJ arrendatária - despesas financeiras dos contratos de arrendamento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.05",
+"descricao": "Arrendamento mercantil - PJ arrendatária - despesas financeiras dos contratos não tipificados como arrendamento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.10",
+"descricao": "Arrendamento mercantil - PJ arrendatária - ganho de capital",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.15",
+"descricao": "Arrendamento mercantil - PJ arrendatária - contrato não tipificado como arrendamento - ganho de capital",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.20",
+"descricao": "Arrendamento mercantil - PJ arrendatária - perda na alienação de bem",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "56.05",
+"descricao": "Juros produzidos por NTN",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "57",
+"descricao": "Juros de empréstimos - custos de empréstimos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "57.05",
+"descricao": "Juros de empréstimos - empresa controlada ou coligada",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "58",
+"descricao": "Mais valia de investimentos avaliados pelo patrimônio líquido em sociedades estrangeiras que não funcionem no país.",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "59",
+"descricao": "Ágio por rentabilidade futura (goodwill) de investimentos avaliados pelo patrimônio líquido em sociedades estrangeiras que não funcionem no país",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.05",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - não controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.10",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - não controlado por subconta - com prejuízo fiscal - valor anteriormente excluído",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.15",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - não controlado por subconta - com prejuízo fiscal",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.20",
+"descricao": "Avaliação a valor justo - subscrição - ganho - controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.25",
+"descricao": "Avaliação a valor justo - subscrição - ganho - não controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.30",
+"descricao": "Avaliação a valor justo - subscrição - ganho - não controlado por subconta - com prejuízo fiscal - valor anteriormente excluído",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.35",
+"descricao": "Avaliação a valor justo - subscrição - ganho - não controlado por subconta - com prejuízo fiscal",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.40",
+"descricao": "Avaliação a valor justo - incorporação, fusão e cisão - ganho",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.45",
+"descricao": "Avaliação a valor Justo - ativo ou passivo da pessoa jurídica - perda - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.50",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - perda - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.55",
+"descricao": "Avaliação a valor justo - subscrição - perda - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.60",
+"descricao": "Avaliação a valor justo - subscrição - perda - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "64",
+"descricao": "Ajuste a valor presente de ativo - venda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "64.05",
+"descricao": "Ajuste a valor presente de ativo - demais operações",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65",
+"descricao": "Ajuste a valor presente de passivo - incisos I, II e III do art. 5º da Lei nº 12.973/2014.",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65.05",
+"descricao": "Ajuste a valor presente de passivo - incisos IV e V do art. 5º da Lei nº 12.973/2014.",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65.10",
+"descricao": "Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo - relacionado a um ativo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65.15",
+"descricao": "Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo - relacionado a uma despesa ou custo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.05",
+"descricao": "Adoção Inicial dos Arts. 1º a 71 da Lei nº 12.973/2014 - diferença positiva de ativo - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.10",
+"descricao": "Adoção inicial dos Arts. 1º a 71 da Lei nº 12.973/2014 - diferença positiva de ativo - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.15",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - diferença negativa de passivo - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.20",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - diferença negativa de passivo - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.25",
+"descricao": "Adoção inicial dos Arts. 1º a 71 da Lei nº 12.973/2014 - reserva de reavaliação - ativos de coligadas ou controladas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.30",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - reserva de reavaliação - subscrição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.35",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - reserva de reavaliação - ativos próprios",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.40",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - ajustes de avaliação patrimonial",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "69",
+"descricao": "Atividade imobiliária - permuta - lucro bruto decorrente da avaliação a valor justo das unidades permutadas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "70",
+"descricao": "Atividade imobiliária - diferimento da tributação - ajustes pertinentes ao reconhecimento do lucro bruto",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "71",
+"descricao": "Despesas pré-operacionais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "79",
+"descricao": "Contratos de longo prazo - divergência de critério - ajuste da diferença dos critérios adotados no § 1º do art. 10 do Decreto-Lei nº 1.598, de 1977 em contratos de longo prazo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "80",
+"descricao": "Provisões ou perdas estimadas - teste de recuperabilidade",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "81",
+"descricao": "Pagamento baseado em ações apropriado como despesa ou custo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "81.05",
+"descricao": "Pagamento baseado em ações - serviços prestados por pessoa física que não seja considerada empregado ou similar",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "82",
+"descricao": "Contratos de concessão de serviços públicos - realização de ativo intangível representativo do direito",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "82.05",
+"descricao": "Contratos de concessão de serviços públicos - recebimento de ativo financeiro",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "82.10",
+"descricao": "Contratos de concessão de serviços públicos - apropriação de receitas financeiras decorrentes de ajuste a valor presente do ativo financeiro",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "84",
+"descricao": "CPC 47 - Ajustes de Receita Bruta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "84.05",
+"descricao": "CPC 47 - Ajustes de Custos/Despesas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "84.10",
+"descricao": "CPC 47 - Ajustes de Outras Receitas/Outros Resultados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "86",
+"descricao": "Depreciação - diferença entre as depreciações contábil e fiscal",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "88",
+"descricao": "Provisões ou perdas estimadas - gastos com desmontagem",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "89",
+"descricao": "Outros ajustes decorrentes de modificação ou adoção de métodos e critérios contábeis por meio dos atos administrativos, conforme estabelecido no parágrafo único do art. 58, da Lei nº 12.973/2014",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91",
+"descricao": "Contratos de concessão de serviços públicos - diferença negativa - adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.01",
+"descricao": "Depreciação - diferença entre as depreciações contábil e fiscal - alienação ou baixa de ativo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.02",
+"descricao": "Despesa com instrumentos de capital ou de dívida subordinada - estorno",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.10",
+"descricao": "Devolução de capital social",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.15",
+"descricao": "Ganho de capital - recebimento após o término do período de apuração da contratação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.20",
+"descricao": "Perdas no recebimento de créditos - PJ credora - não contabilmente estornadas no caso de desistência da cobrança pela via judicial ou solução de cobrança em virtude de acordo homologado por sentença judicial",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.25",
+"descricao": "Perdas no recebimento de créditos - PJ credora - encargos financeiros incidentes sobre o crédito vencido e não recebido",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.30",
+"descricao": "Encargos incidentes sobre o débito vencido e não pago deduzidos como despesa ou custo a partir da data da citação inicial para o pagamento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.35",
+"descricao": "Prejuízo na alienação de participações",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.40",
+"descricao": "Ajustes de exercícios anteriores - lançamentos extemporâneos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.45",
+"descricao": "Ganho decorrente da mensuração de ativo pelo valor de liquidação  Realização",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.50",
+"descricao": "Perda decorrente da mensuração de ativo pelo valor de liquidação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.55",
+"descricao": "Despesa estimada para realização do ativo - Entidade em Liquidação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.60",
+"descricao": "Ganho decorrente do reconhecimento de ativo não registrado até a data de início de liquidação - Realização",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.65",
+"descricao": "Perda decorrente da baixa de ativo registrado até a data de início de liquidação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.70",
+"descricao": "Encargos de Depreciação/Amortização/Exaustão dos Gastos ativados na atividade de exploração de jazidas de petróleo e gás natural",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.75",
+"descricao": "Encargos de Exaustão apropriados ao resultado referentes aos Gastos com o desenvolvimento da produção dos campos de petróleo e gás natural que tenham sido objeto do incentivo fiscal da aceleração prevista no art. 5º, caput, da IN RFB nº 1.778/2017",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.80",
+"descricao": "Encargos de Exaustão apropriados ao resultado referente aos Gastos com o desenvolvimento da produção dos campos de petróleo e gás natural anteriores a 1º de janeiro de 2018",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.85",
+"descricao": "Depreciação - diferença entre as depreciações contábil e fiscal - Art. 6º da IN RFB nº 1.778/2017",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "92",
+"descricao": "Outras adições - indicador de relacionamento 1, 2 ou 3",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "92.01",
+"descricao": "Outras adições - indicador de relacionamento 4",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "93",
+"descricao": "SOMA DAS ADIÇÕES (IRPJ)",
+"tipo": "A",
+"relacao_zero": "",
+"valor_zero": "0"
+},
+{
+"codigo": "94",
+"descricao": "EXCLUSÕES",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "95",
+"descricao": "(-) Reversão ou uso de provisões ou perdas estimadas não dedutíveis",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "96",
+"descricao": "(-) Lucros e dividendos derivados de investimentos avaliados pelo custo de aquisição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.05",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - contrapartida por aumento no valor de patrimônio líquido reconhecida no resultado",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.10",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - ganho proveniente de compra vantajosa",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.15",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.20",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia - incorporação, fusão ou cisão",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.25",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia - incorporação, fusão ou cisão - quotas fixas mensais",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.30",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.35",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill - incoporação, fusão ou cisão",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.40",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.45",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - ganho reconhecido no resultado por variação na porcentagem de participação no capital social",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.50",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho com base no valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.55",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho decorrente do excesso do valor justo dos ativos líquidos da investida",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.60",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - perda com base no valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.65",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva da mais-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.70",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da mais-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.75",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva do goodwill",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.80",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa do goodwill",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.85",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva da menos-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.90",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da menos-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.95",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.951",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - registrado diretamente no patrimônio líqiudo - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.952",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida não controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.953",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - não registrado em conta de patrimônio líquido - perda - realização do ativo da investida ou liquidação ou baixa do passivo da investida",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.954",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - não registrado em conta de patrimônio líquido - perda - alienação ou liquidação da participação societária",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.955",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - registrado em conta de patrimônio líquido - perda - realização do ativo da investida ou liquidação ou baixa do passivo da investida",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.956",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - registrado em conta de patrimônio líquido - perda - alienação ou liquidação da participação societária",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.957",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa de mais-valia considerada contabilmente no custo do ativo ou no valor do passivo no caso de aquisição de controle",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.958",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - redução da variação negativa do ágio por rentabilidade futura no caso de aquisição de controle",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.959",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva de menos-valia considerada contabilmente no custo do ativo ou no valor do passivo no caso de aquisição de controle",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.960",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - ganho decorrente de avaliação da participação societária anterior com base no valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.961",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - ganho decorrente de excesso do valor justo dos ativos líquidos da investida, na proporção da participação anterior, em relação ao valor dessa participação avaliada a valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.962",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa de mais-valia considerada contabilmente no custo do ativo ou no valor do passivo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.963",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - redução da variação negativa do ágio por rentabilidade futura",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.964",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva de menos-valia considerada contabilmente no custo do ativo ou no valor do passivo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.965",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - regra de transição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.966",
+"descricao": "(-) Combinação de negócios, exceto investimento avaliado pelo valor de patrimônio líquido",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.967",
+"descricao": "(-) Resultados positivos não realizados nas operações intercompanhias",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.968",
+"descricao": "(-) Resultados negativos não realizados nas operações intercompanhias",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "101",
+"descricao": "(-) Variação cambial ativa - regra geral",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102",
+"descricao": "(-) Variação cambial passiva - regra geral",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.05",
+"descricao": "(-) Variação cambial - regra geral - mudança de regime de caixa para competência",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.10",
+"descricao": "(-) Variação cambial sobre juros a apropriar decorrentes de ajuste a valor presente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.15",
+"descricao": "(-) Variação cambial - aumento nas receitas financeiras decorrentes de ajuste a valor presente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.20",
+"descricao": "(-) Variação cambial - redução nas despesas financeiras decorrentes de ajuste a valor presente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.25",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - investimentos não avaliados pela equivalência patrimonial que tenham sido excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.30",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "103",
+"descricao": "(-) Incentivo fiscal - pesquisas tecnológicas e desenvolvimento de inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "105",
+"descricao": "(-) Prêmio da emissão de debêntures",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "105.05",
+"descricao": "(-) Impostos e contribuições com exigibilidade suspensa",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "106",
+"descricao": "(-) Doações e subvenções para investimentos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "106.05",
+"descricao": "(-) Doações e subvenções - Art. 30 da Lei nº 12.350/2010",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "106.10",
+"descricao": "(-) Doações e Subvenções para investimentos Habilitadas para Crédito Fiscal de IRPJ - Lei nº 14.789/2023",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "107",
+"descricao": "(-) Realização de receitas originárias de planos de benefícios administrados por entidades fechadas de previdência complementar",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "108",
+"descricao": "(-) Receitas de subvenções governamentais para pesquisa e desenvolvimento de produtos e processos inovadores em empresas e entidades nacionais",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "109",
+"descricao": "(-) Receitas de subvenções governamentais para remuneração de pesquisadores empregados em atividades de inovação tecnológica em empresas no país",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "110",
+"descricao": "(-) Rendimentos tributados exclusivamente na fonte",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "111",
+"descricao": "(-) Cooperativas",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "112",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - RET",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "112.10",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - RET - PMCMV",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "113",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - construção no âmbito do PMCMV",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "114",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - RET - estabelecimento de educação infantil",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "115",
+"descricao": "(-) Parcela dos lucros de contratos de construção por empreitada ou fornecimento, celebrados com pessoa jurídica de direito público",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "116",
+"descricao": "(-) Aporte do poder público",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "117",
+"descricao": "(-) Juros produzidos por NTN (Lei nº 10.179/2001)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "117.05",
+"descricao": "(-) Juros produzidos por NTN",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "117.10",
+"descricao": "(-) Aquisição de bens e direitos no âmbito do PND",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "118",
+"descricao": "(-) Incentivo fiscal - pesquisas tecnológicas e desenvolvimento de inovação tecnológica (Lei 11.196/05, art. 19, § 1º)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "118.10",
+"descricao": "(-) Incentivo fiscal - pesquisas tecnológicas e desenvolvimento de inovação tecnológica (Lei 11.196/05, art. 19, § 3º)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "119",
+"descricao": "(-) Incentivo fiscal - pesquisa científica e tecnológica e de inovação tecnológica (Lei 11.196/05, art. 19A)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "120",
+"descricao": "(-) Incentivo fiscal - investimento em projeto aprovado pela ANCINE",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121",
+"descricao": "(-) Incentivo fiscal - amortização acelerada incentivada - ativo intangível vinculado à pesquisa tecnológica e ao desenvolvimento de inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121.05",
+"descricao": "(-) Incentivo fiscal - depreciação acelerada incentivada - inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121.10",
+"descricao": "(-) Incentivo fiscal - depreciação ou amortização acelerada incentivada - pesquisa e desenvolvimento tecnológico",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121.15",
+"descricao": "(-) Incentivo fiscal - gastos com desenvolvimento de inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121.20",
+"descricao": "(-) Incentivo fiscal - microempresa e EPP - pesquisa e inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "122",
+"descricao": "(-) Incentivo fiscal - depreciação acelerada incentivada - SUDENE",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "122.01",
+"descricao": "(-) Incentivo fiscal - depreciação acelerada incentivada - SUDAM",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "122.05",
+"descricao": "(-) Incentivo fiscal - crédito presumido de IPI do programa INOVAR-AUTO",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "126",
+"descricao": "(-) Incentivo fiscal - depreciação acelerada incentivada - veículos automóveis para transporte de mercadorias e vagões, locomotivas, locotratores e tênderes",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "128",
+"descricao": "(-) Incentivo fiscal - Depreciação acelerada - máquinas, equipamentos, aparelhos e instrumentos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "128.05",
+"descricao": "(-) Incentivo fiscal - Depreciação acelerada - máquinas, os equipamentos, os aparelhos e os instrumentos do ativo não circulante classificados como imobilizados e sujeitos a desgaste pelo uso, por causas naturais ou por obsolescência",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "129",
+"descricao": "(-) Depreciação/amortização acelerada incentivada - demais hipóteses",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "130",
+"descricao": "(-) Exaustão incentivada",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "131",
+"descricao": "(-) Perdas incorridas no mercado de renda variável - períodos de apuração anteriores",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "131.05",
+"descricao": "(-) Operações realizadas em mercados de liquidação futura - resultados positivos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "131.10",
+"descricao": "(-) Operações realizadas em mercados de liquidação futura - resultados negativos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "132",
+"descricao": "(-) Horário gratuito de televisão e rádio",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "133",
+"descricao": "(-) Incentivo fiscal - empresas de TI e TIC",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134",
+"descricao": "(-) Arrendamento mercantil - PJ arrendadora",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.01",
+"descricao": "(-) Arrendamento mercantil - PJ arrendatária - contraprestações pagas ou creditadas de contratos de arrendamento",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.05",
+"descricao": "(-) Arrendamento mercantil - PJ arrendadora - contrato não tipificado como arrendamento mercantil financeiro",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.15",
+"descricao": "(-) Arrendamento mercantil - PJ arrendatária - contraprestações pagas ou creditadas de contratos não tipificados como arrendamento",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.20",
+"descricao": "(-) Avaliação a valor justo - subscrição - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.25",
+"descricao": "(-) Avaliação a valor justo - subscrição - ganho - sem subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.30",
+"descricao": "(-) Avaliação a valor justo - subscrição - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.35",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - perda",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.40",
+"descricao": "(-) Avaliação a valor justo - subscrição - perda",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "135",
+"descricao": "(-) Juros de empréstimos - custos de empréstimos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "136.05",
+"descricao": "(-) Atividade imobiliária - permuta - lucro bruto decorrente da avaliação a valor justo das unidades permutadas",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "137",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "137.05",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - sem subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "137.10",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "141",
+"descricao": "(-) Ajuste a valor presente de ativo - venda",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "141.05",
+"descricao": "(-) Ajuste a valor presente de ativo - outras operações",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142",
+"descricao": "(-) Ajuste a valor presente de passivo - incisos I, II e III do art. 5º da Lei nº 12.973/2014.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142.05",
+"descricao": "(-) Ajuste a valor presente de passivo - incisos IV e V do art. 5º da Lei nº 12.973/2014.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142.10",
+"descricao": "(-) Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142.15",
+"descricao": "(-) Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo - relacionado a uma despesa ou custo.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.05",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - realização de diferença negativa entre valores de ativo controlada em subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.10",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - baixa ou liquidação de diferença positiva entre valores de passivo controlada em subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.15",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - ativo diferido - realização de diferença negativa entre valores de ativo diferido controlada em subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.20",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - ativo diferido - realização de diferença negativa entre valores de ativo diferido não reconhecida contabilmente na data da adoção inicial",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "145",
+"descricao": "(-) Atividade imobiliária - diferimento da tributação - ajustes pertinentes ao reconhecimento do lucro bruto",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "146",
+"descricao": "(-) Despesa com emissão de ações",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "146.01",
+"descricao": "(-) Despesa com instrumentos de capital ou de dívida subordinada",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "147",
+"descricao": "(-) Despesas pré-operacionais",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "154",
+"descricao": "(-) Contratos de longo prazo - divergência de critério - ajuste da diferença dos critérios adotados no § 1º do art. 10 do Decreto-Lei nº 1.598, de 1977 em contratos de longo prazo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "155",
+"descricao": "(-) Provisões ou perdas estimadas - teste de recuperabilidade - alienação ou baixa do bem correspondente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "155.05",
+"descricao": "(-) Provisões ou perdas estimadas - teste de recuperabilidade - reversão",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "156",
+"descricao": "(-) Pagamento baseado em ações apropriado como despesa ou custo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "157",
+"descricao": "(-) Contratos de concessão de serviços públicos - realização de ativo intangível representativo do direito",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "157.05",
+"descricao": "(-) Contratos de concessão de serviços públicos - recebimento de ativo financeiro",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "157.10",
+"descricao": "(-) Contratos de concessão de serviços públicos - apropriação de receitas financeiras decorrentes de ajuste a valor presente do ativo financeiro",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "159",
+"descricao": "(-) CPC 47 - Ajustes de Receita Bruta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "159.05",
+"descricao": "(-) CPC 47 - Ajustes de Custos/Despesas",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "159.10",
+"descricao": "(-) CPC 47 - Ajustes de Outras Receitas/Outros Resultados",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "161",
+"descricao": "(-) Depreciação - diferença entre as depreciações contábil e fiscal",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "163",
+"descricao": "(-) Provisões ou perdas estimadas - gastos com desmontagem",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "164",
+"descricao": "(-) Outros ajustes decorrentes de modificação ou adoção de métodos e critérios contábeis por meio dos atos administrativos, conforme estabelecido no parágrafo único do art. 58, da Lei nº 12.973/2014",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166",
+"descricao": "(-) Contratos de concessão de serviços públicos - diferença positiva - adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.01",
+"descricao": "(-) Lucros de participações em controladas e coligadas domiciliadas no Brasil, no caso do art. 85 da Lei nº 12.973/2014",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.03",
+"descricao": "(-) Juros sobre o capital próprio",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.05",
+"descricao": "(-) Ganho de capital - recebimento após o término do ano-calendário seguinte ao da contratação",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.10",
+"descricao": "(-) Perdas no recebimento de créditos - PJ credora - encargos financeiros incidentes sobre o crédito vencido e não recebido contabilizado como receita",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.15",
+"descricao": "(-) Encargos incidentes sobre o débito vencido e não pago deduzidos como despesa a serem excluídos no período de apuração em que ocorrer a quitação do débito por qualquer forma",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.20",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - Preços de Transferência",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.21",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - Subcapitalização",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.25",
+"descricao": "(-) Programas de estímulo à solicitação de documento fiscal",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.30",
+"descricao": "(-) Seguros ou pecúlio por morte do sócio",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.35",
+"descricao": "(-) Ajustes de exercícios anteriores - lançamentos extemporâneos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.45",
+"descricao": "(-) Ganho decorrente da mensuração de ativo pelo valor de liquidação",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.50",
+"descricao": "(-) Perda decorrente da mensuração de ativo pelo valor de liquidação - Realização",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.55",
+"descricao": "(-) Despesa estimada para realização do ativo - Entidade em Liquidação - Realização",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.60",
+"descricao": "(-) Ganho decorrente do reconhecimento de ativo não registrado até a data de início de liquidação",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.65",
+"descricao": "(-) Perda decorrente da baixa de ativo registrado até a data de início de liquidação - Efetiva saída do ativo do patrimônio da pessoa jurídica ou da extinção desta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.70",
+"descricao": "(-) Gastos ativados no imobilizado/intangível na atividade de exploração de petróleo e gás natural",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.75",
+"descricao": "(-) Exaustão Acelerada dos gastos com o desenvolvimento da produção dos campos de petróleo e gás natural",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.85",
+"descricao": "(-) Depreciação - diferença entre as depreciações contábil e fiscal - Art. 6º da IN RFB nº 1.778/2017",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.90",
+"descricao": "(-) Receitas atinentes à atualização pela taxa Selic em razão de repetição de indébito tributário.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.95",
+"descricao": "(-) Incentivo fiscal - Regime Especial de Reintegração de Valores Tributários para as Empresas Exportadoras - REINTEGRA (Lei 13.043/2014, art. 22)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "167",
+"descricao": "(-) Outras exclusões - com indicador de relacionamento 1, 2 ou 3",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "167.01",
+"descricao": "(-) Outras exclusões - qualquer indicador de relacionamento",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "168",
+"descricao": "SOMA DAS EXCLUSÕES (IRPJ)",
+"tipo": "E",
+"relacao_zero": "",
+"valor_zero": "0"
+},
+{
+"codigo": "169",
+"descricao": "LUCRO REAL ANTES DA COMPENSAÇÃO DE PREJUÍZOS DO PRÓPRIO PERÍODO DE APURAÇÃO",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "170",
+"descricao": "(-)Compensação de Prejuízo do Próprio Período - Atividade Rural",
+"tipo": "E",
+"relacao_zero": "",
+"valor_zero": "0"
+},
+{
+"codigo": "171",
+"descricao": "LUCRO REAL APÓS A COMPENSAÇÃO DOS PREJUÍZOS DO PRÓPRIO PERÍODO DE APURAÇÃO",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "172",
+"descricao": "COMPENSAÇÃO DE PREJUÍZOS FISCAIS DE PERÍODOS DE APURAÇÃO ANTERIORES",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "173",
+"descricao": "(-) Compensação de Prejuízos Fiscais de Períodos Anteriores - Atividades em Geral",
+"tipo": "P",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "174",
+"descricao": "(-) Compensação de Prejuízos Fiscais de Períodos Anteriores - Atividade Rural",
+"tipo": "P",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "175",
+"descricao": "LUCRO REAL",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "176",
+"descricao": "LUCRO REAL POSTERGADO DE PERÍODOS DE APURAÇÃO ANTERIORES",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+}
+],
+"M350": [
+{
+"codigo": "1",
+"descricao": "ATIVIDADE GERAL",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "2",
+"descricao": "Lucro Antes da CSLL",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "5",
+"descricao": "ADIÇÕES",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "6",
+"descricao": "Provisões ou perdas estimadas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "7",
+"descricao": "Custos não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8",
+"descricao": "Despesas não necessárias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.01",
+"descricao": "Realização de ativos indedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.02",
+"descricao": "Encargos de Depreciação, Amortização e Exaustão e Baixa de Bens - Diferença de Correção Monetária - IPC/BTNF",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.11",
+"descricao": "PRONAC - despesa operacional - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.12",
+"descricao": "Pesquisas científicas e tecnológicas - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.13",
+"descricao": "Doações a entidades civis - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.14",
+"descricao": "Doações a instituições de ensino e pesquisa - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.15",
+"descricao": "Vale cultura - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.16",
+"descricao": "Planos de poupança e investimento - PAIT - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.18",
+"descricao": "Fundo de aposentadoria individual - FAPI - parcelas não dedutíveis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.30",
+"descricao": "Despesas com alimentação de sócios, acionistas e administradores",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.40",
+"descricao": "Despesas financeiras - lucros e/ou dividendos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.45",
+"descricao": "Doações",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.50",
+"descricao": "Furto",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.55",
+"descricao": "Despesas com bens não intrinsecamente relacionados com a produção ou comercialização",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.60",
+"descricao": "Multas por infrações fiscais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.65",
+"descricao": "Multas impostas por transgressões de leis de natureza não tributária",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.70",
+"descricao": "Pagamentos sem causa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.75",
+"descricao": "Remuneração de sócios, diretores, administradores, titulares de empresas individuais e conselheiros fiscais e consultivos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.80",
+"descricao": "Remuneração indireta a administradores e terceiros",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.90",
+"descricao": "Serviços assistenciais e benefícios previdenciários a empregados e dirigentes - contribuições não compulsórias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "8.95",
+"descricao": "Serviços assistenciais e benefícios previdenciários a empregados e dirigentes - excesso em relação ao limite",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.05",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - resultado positivo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.10",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - parcela do ajuste do valor do investimento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.15",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados por coligada no exterior",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.20",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - resultado da coligada",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.25",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - resultado da coligada no caso de descumprimento do art. 81 da Lei nº 12.973/2014",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.30",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.35",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados no caso de encerramento de atividades das filiais, sucursais ou investidas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.40",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados no caso de absorção de patrimônio das filiais, sucursais ou investidas por empresa sediada no exterior",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.45",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - lucros disponibilizados e ainda não tributados no caso de alienação do patrimônio da filial ou sucursal ou alienação de participação societária das investidas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.50",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - investimentos não avaliados pela equivalência patrimonial que tenham sido excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.55",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "11.60",
+"descricao": "Lucros, rendimentos e ganhos de capital auferidos no exterior - perdas incorridas em operações no exterior e reconhecidas nos resultados da pessoa jurídica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "12",
+"descricao": "Ajustes decorrentes de métodos de preços de transferência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "13",
+"descricao": "Regras de subcapitalização - ajustes decorrentes de empréstimos com pessoa física ou jurídica, vinculada, residente ou domiciliada no exterior, não constituída em país ou dependência com tributação favorecida ou sob regime fiscal privilegiado",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "13.05",
+"descricao": "Regras de subcapitalização - ajustes decorrentes de empréstimos com pessoa física ou jurídica residente, domiciliada ou constituída no exterior, em país ou dependência com tributação favorecida ou sob regime fiscal privilegiado",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "13.10",
+"descricao": "Crédito presumido apurado com base em créditos decorrentes de diferenças temporárias oriundos de provisões para créditos de liquidação duvidosa (Art. 6º, da Lei nº 12.838/2013)",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "14",
+"descricao": "Pagamento a pessoas situadas em país com tributação favorecida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "15",
+"descricao": "Variação cambial ativa - regra geral - operações liquidadas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16",
+"descricao": "Variação cambial passiva - regra geral - valor evidenciado no registro L300 de acordo com o regime de competência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.05",
+"descricao": "Variação cambial - mudança de regime de caixa para competência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.10",
+"descricao": "Variação cambial sobre juros a apropriar decorrentes de ajuste a valor presente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.15",
+"descricao": "Variação cambial - redução nas receitas financeiras decorrentes de ajuste a valor presente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "16.20",
+"descricao": "Variação cambial - aumento nas despesas financeiras decorrentes de ajuste a valor presente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.05",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - contrapartida por redução no valor de patrimônio líquido reconhecida no resultado",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.10",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - ganho proveniente de compra vantajosa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.15",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - ganho proveniente de compra vantajosa - incorporação, fusão e cisão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.20",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.25",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.30",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill - incoporação, fusão ou cisão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.35",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.40",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia - incorporação, fusão ou cisão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.45",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia - incorporação, fusão ou cisão - quotas fixas mensais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.50",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - perda reconhecida no resultado por variação na porcentagem de participação no capital social",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.55",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho com base no valor justo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.60",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho decorrente do excesso do valor justo dos ativos líquidos da investida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.65",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - perda com base no valor justo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.70",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.75",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.80",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva do goodwill",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.85",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa do goodwill",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.90",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução positiva da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.95",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.951",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - ganho - realização de ativo da investida ou liquidação ou baixa do passivo da investida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.952",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - ganho - alienação ou liquidação da participação societária",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.953",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho - realização de ativo da investida ou lioquidação ou baixa do passivo da investida",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.954",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho - alienação ou liquidação da participação societária",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.955",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida não controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.956",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - não registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.957",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.958",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida - não controlado por subconta - não registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.959",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida - não controlado por subconta - registrado em conta de patrimônio líquido - perda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.960",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - realização da mais-valia integrante do custo do bem ou direito que lhe deu causa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.961",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva de mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.962",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - contrapartida da redução da variação positiva do ágio por rentabilidade futura",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.963",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.964",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - perda decorrente da participação societária anterior com base no valor justo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.965",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva da mais-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.966",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - contrapartida da redução da variação positiva do ágio por rentabilidade futura",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.967",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa da menos-valia",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.968",
+"descricao": "Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - regra de transição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.969",
+"descricao": "Combinação de negócios, exceto investimento avaliado pelo valor de patrimônio líquido - contrapartida da redução do ágio por rentabilidade futura",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.970",
+"descricao": "Combinação de negócios, exceto investimento avaliado pelo valor de patrimônio líquido",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.971",
+"descricao": "Resultados positivos não realizados nas operações intercompanhias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "19.972",
+"descricao": "Resultados negativos não realizados nas operações intercompanhias",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "20",
+"descricao": "Excesso de juros sobre o capital próprio pagos ou creditados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "21",
+"descricao": "Juros sobre o capital próprio auferidos - não contabilizados como receita",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "23",
+"descricao": "Dispêndios em pesquisa científica e tecnológica e de inovação tecnológica por ICT ou entidades científicas e tecnológicas privadas, sem fins lucrativos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "24",
+"descricao": "Dispêndios com pesquisa tecnológica e desenvolvimento de inovação tecnológica - reversão da amortização/depreciação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "25",
+"descricao": "Realização de reserva de reavaliação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "28",
+"descricao": "Prêmios da emissão de debêntures - destinação diversa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "29",
+"descricao": "Doações e subvenções para investimento - destinação diversa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "29.05",
+"descricao": "Doações e subvenções - art. 30, § 2º, da Lei nº 12.350/2010",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "29.10",
+"descricao": "Doações e subvenções - art. 30, § 1º, da Lei nº 12.350/2010",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "30",
+"descricao": "Realização de receitas originárias de planos de benefícios administrados por entidades fechadas de previdência complementar",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "31",
+"descricao": "Remuneração da prorrogação da licença-maternidade",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "32",
+"descricao": "Despesas e custos com pesquisa e desenvolvimento de produtos e processos inovadores em empresas e entidades nacionais realizados com recursos de subvenções governamentais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "33",
+"descricao": "Despesas e custos com remuneração de pesquisadores empregados em atividades de inovação tecnológica em empresas no país realizados com recursos de subvenções governamentais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "34",
+"descricao": "Impostos e contribuições com exigibilidade suspensa",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "35",
+"descricao": "Resultados negativos com atos cooperativos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "35.05",
+"descricao": "Juros sobre o capital integralizado pelas cooperativas a seus associadas que excederem 12% ao ano",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "36",
+"descricao": "Custos e despesas vinculados às receitas da atividade imobiliária tributadas pelo RET",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "36.10",
+"descricao": "Custos e despesas vinculados às receitas da atividade de construção no âmbito do PMCMV tributadas pelo RET",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "37",
+"descricao": "Custos e despesas vinculados às receitas da atividade de construção no âmbito do PMCMV",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "38",
+"descricao": "Custos e despesas vinculados às receitas da atividade de construção ou reforma de estabelecimentos de educação infantil",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "39",
+"descricao": "Parcela dos lucros de contratos de construção por empreitada ou fornecimento, celebrados com pessoa jurídica de direito público",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "40",
+"descricao": "Aporte do poder público",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "40.05",
+"descricao": "Aporte do poder público - saldo remanescente",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "40.10",
+"descricao": "Aporte do poder público - ainda não adicionado, no caso de extinção da concessão antes do advento do termo contratural",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "42.15",
+"descricao": "Incentivo fiscal - gastos com desenvolvimento de inovação tecnológica",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "49",
+"descricao": "Incentivo fiscal - depreciação acelerada - máquinas, equipamentos, aparelhos e instrumentos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "50.05",
+"descricao": "Incentivo fiscal - depreciação/amortização acelerada incentivada - máquinas, os equipamentos, os aparelhos e os instrumentos do ativo não circulante classificados como imobilizados e sujeitos a desgaste pelo uso, por causas naturais ou por obsolescência",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "52.05",
+"descricao": "Operações realizadas em mercados de liquidação futura - resultados negativos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "52.10",
+"descricao": "Operações realizadas em mercados de liquidação futura - resultados positivos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53",
+"descricao": "Arrendamento mercantil - PJ arrendatária - depreciação, amortização e exaustão",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53.05",
+"descricao": "Arrendamento mercantil - PJ arrendatária - depreciação, amortização e exaustão apropriado como custo de produção",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53.10",
+"descricao": "Arrendamento mercantil - PJ arrendatária - contrato não tipificado como arrendamento mercantil financeiro",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "53.15",
+"descricao": "Arrendamento mercantil - PJ  arrendadora - não disciplinado pela Lei nº 6.099/74 - resultado proporcional ao valor da contrapestação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54",
+"descricao": "Arrendamento mercantil - PJ  arrendadora - não disciplinado pela Lei nº 6.099/74 - ajustes decorrentes da neutralização dos novos métodos e critérios contábeis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54.05",
+"descricao": "Arrendamento mercantil - PJ arrendadora - contrato não tipificado como arrendamento mercantil financeiro - resultado proporcional ao valor da contrapestação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54.10",
+"descricao": "Arrendamento mercantil - PJ arrendadora - contrato não tipificado como arrendamento mercantil financeiro - Ajustes decorrentes da neutralização dos novos métodos e critérios contábeis",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "54.15",
+"descricao": "Arrendamento mercantil - PJ arrendadora - valor residual",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55",
+"descricao": "Arrendamento mercantil - PJ arrendatária - despesas financeiras dos contratos de arrendamento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.05",
+"descricao": "Arrendamento mercantil - PJ arrendatária - despesas financeiras dos contratos não tipificados como arrendamento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.10",
+"descricao": "Arrendamento mercantil - PJ arrendatária - ganho de capital",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "55.15",
+"descricao": "Arrendamento mercantil - PJ arrendatária - contrato não tipificado como arrendamento - ganho de capital",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "56.05",
+"descricao": "Juros produzidos por NTN",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "57",
+"descricao": "Juros de empréstimos - custos de empréstimos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "57.05",
+"descricao": "Juros de empréstimos - empresa controlada ou coligada",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "58",
+"descricao": "Mais valia de investimentos avaliados pelo patrimônio líquido em sociedades estrangeiras que não funcionem no país.",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "59",
+"descricao": "Ágio por rentabilidade futura (goodwill) de investimentos avaliados pelo patrimônio líquido em sociedades estrangeiras que não funcionem no país",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.05",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - não controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.10",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - não controlado por subconta - com prejuízo fiscal - valor anteriormente excluído",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.15",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - não controlado por subconta - com prejuízo fiscal",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.20",
+"descricao": "Avaliação a valor justo - subscrição - ganho - controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.25",
+"descricao": "Avaliação a valor justo - subscrição - ganho - não controlado por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.30",
+"descricao": "Avaliação a valor justo - subscrição - ganho - não controlado por subconta - com prejuízo fiscal - valor anteriormente excluído",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.35",
+"descricao": "Avaliação a valor justo - subscrição - ganho - não controlado por subconta - com prejuízo fiscal",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.40",
+"descricao": "Avaliação a valor justo - incorporação, fusão e cisão - ganho",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.45",
+"descricao": "Avaliação a valor Justo - ativo ou passivo da pessoa jurídica - perda - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.50",
+"descricao": "Avaliação a valor justo - ativo ou passivo da pessoa jurídica - perda - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.55",
+"descricao": "Avaliação a valor justo - subscrição - perda - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "60.60",
+"descricao": "Avaliação a valor justo - subscrição - perda - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "64",
+"descricao": "Ajuste a valor presente de ativo - venda",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "64.05",
+"descricao": "Ajuste a valor presente de ativo - demais operações",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65",
+"descricao": "Ajuste a valor presente de passivo - incisos I, II e III do art. 5º da Lei nº 12.973/2014.",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65.05",
+"descricao": "Ajuste a valor presente de passivo - incisos IV e V do art. 5º da Lei nº 12.973/2014.",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65.10",
+"descricao": "Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo - relacionado a um ativo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "65.15",
+"descricao": "Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo - relacionado a uma despesa ou custo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.05",
+"descricao": "Adoção Inicial dos Arts. 1º a 71 da Lei nº 12.973/2014 - diferença positiva de ativo - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.10",
+"descricao": "Adoção inicial dos Arts. 1º a 71 da Lei nº 12.973/2014 - diferença positiva de ativo - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.15",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - diferença negativa de passivo - não controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.20",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - diferença negativa de passivo - controlada por subconta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.25",
+"descricao": "Adoção inicial dos Arts. 1º a 71 da Lei nº 12.973/2014 - reserva de reavaliação - ativos de coligadas ou controladas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.30",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - reserva de reavaliação - subscrição",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.35",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - reserva de reavaliação - ativos próprios",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "66.40",
+"descricao": "Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - ajustes de avaliação patrimonial",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "69",
+"descricao": "Atividade imobiliária - permuta - lucro bruto decorrente da avaliação a valor justo das unidades permutadas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "70",
+"descricao": "Atividade imobiliária - diferimento da tributação - ajustes pertinentes ao reconhecimento do lucro bruto",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "71",
+"descricao": "Despesas pré-operacionais",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "79",
+"descricao": "Contratos de longo prazo - divergência de critério - ajuste da diferença dos critérios adotados no § 1º do art. 10 do Decreto-Lei nº 1.598, de 1977 em contratos de longo prazo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "80",
+"descricao": "Provisões ou perdas estimadas - teste de recuperabilidade",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "81",
+"descricao": "Pagamento baseado em ações apropriado como despesa ou custo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "81.05",
+"descricao": "Pagamento baseado em ações - serviços prestados por pessoa física que não seja considerada empregado ou similar",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "82",
+"descricao": "Contratos de concessão de serviços públicos - realização de ativo intangível representativo do direito",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "82.05",
+"descricao": "Contratos de concessão de serviços públicos - recebimento de ativo financeiro",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "82.10",
+"descricao": "Contratos de concessão de serviços públicos - apropriação de receitas financeiras decorrentes de ajuste a valor presente do ativo financeiro",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "84",
+"descricao": "CPC 47 - Ajustes de Receita Bruta",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "84.05",
+"descricao": "CPC 47 - Ajustes de Custos/Despesas",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "84.10",
+"descricao": "CPC 47 - Ajustes de Outras Receitas/Outros Resultados",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "86",
+"descricao": "Depreciação - diferença entre as depreciações contábil e fiscal",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "88",
+"descricao": "Provisões ou perdas estimadas - gastos com desmontagem",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "89",
+"descricao": "Outros ajustes decorrentes de modificação ou adoção de métodos e critérios contábeis por meio dos atos administrativos, conforme estabelecido no parágrafo único do art. 58, da Lei nº 12.973/2014",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91",
+"descricao": "Contratos de concessão de serviços públicos - diferença negativa - adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.01",
+"descricao": "Depreciação - diferença entre as depreciações contábil e fiscal - alienação ou baixa de ativo",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.02",
+"descricao": "Despesa com instrumentos de capital ou de dívida subordinada - estorno",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.10",
+"descricao": "Devolução de capital social",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.15",
+"descricao": "Ganho de capital - recebimento após o término do período de apuração da contratação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.20",
+"descricao": "Perdas no recebimento de créditos - PJ credora - não contabilmente estornadas no caso de desistência da cobrança pela via judicial ou solução de cobrança em virtude de acordo homologado por sentença judicial",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.25",
+"descricao": "Perdas no recebimento de créditos - PJ credora - encargos financeiros incidentes sobre o crédito vencido e não recebido",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.30",
+"descricao": "Encargos incidentes sobre o débito vencido e não pago deduzidos como despesa ou custo a partir da data da citação inicial para o pagamento",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.40",
+"descricao": "Ajustes de exercícios anteriores - lançamentos extemporâneos",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.45",
+"descricao": "Ganho decorrente da mensuração de ativo pelo valor de liquidação  Realização",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.50",
+"descricao": "Perda decorrente da mensuração de ativo pelo valor de liquidação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.55",
+"descricao": "Despesa estimada para realização do ativo - Entidade em Liquidação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.60",
+"descricao": "Ganho decorrente do reconhecimento de ativo não registrado até a data de início de liquidação - Realização",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.65",
+"descricao": "Perda decorrente da baixa de ativo registrado até a data de início de liquidação",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.70",
+"descricao": "Encargos de Depreciação/Amortização/Exaustão dos Gastos ativados na atividade de exploração de jazidas de petróleo e gás natural",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.75",
+"descricao": "Encargos de Exaustão apropriados ao resultado referentes aos Gastos com o desenvolvimento da produção dos campos de petróleo e gás natural que tenham sido objeto do incentivo fiscal da aceleração prevista no art. 5º, caput, da IN RFB nº 1.778/2017",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.80",
+"descricao": "Encargos de Exaustão apropriados ao resultado referente aos Gastos com o desenvolvimento da produção dos campos de petróleo e gás natural anteriores a 1º de janeiro de 2018",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "91.85",
+"descricao": "Depreciação - diferença entre as depreciações contábil e fiscal - Art. 6º da IN RFB nº 1.778/2017",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "92",
+"descricao": "Outras adições - indicador de relacionamento 1, 2 ou 3",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "92.01",
+"descricao": "Outras adições - indicador de relacionamento 4",
+"tipo": "A",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "93",
+"descricao": "SOMA DAS ADIÇÕES (CSLL)",
+"tipo": "A",
+"relacao_zero": "",
+"valor_zero": "0"
+},
+{
+"codigo": "94",
+"descricao": "EXCLUSÕES",
+"tipo": "R",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "95",
+"descricao": "(-) Reversão ou uso de provisões ou perdas estimadas não dedutíveis",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "96",
+"descricao": "(-) Lucros e dividendos derivados de investimentos avaliados pelo custo de aquisição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.05",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - contrapartida por aumento no valor de patrimônio líquido reconhecida no resultado",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.10",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - ganho proveniente de compra vantajosa",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.15",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.20",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia - incorporação, fusão ou cisão",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.25",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da mais-valia - incorporação, fusão ou cisão - quotas fixas mensais",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.30",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.35",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução do goodwill - incoporação, fusão ou cisão",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.40",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - redução da menos-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.45",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - ganho reconhecido no resultado por variação na porcentagem de participação no capital social",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.50",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho com base no valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.55",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - ganho decorrente do excesso do valor justo dos ativos líquidos da investida",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.60",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - perda com base no valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.65",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva da mais-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.70",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da mais-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.75",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva do goodwill",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.80",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa do goodwill",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.85",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação positiva da menos-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.90",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - aquisição em estágios - redução da variação negativa da menos-valia",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.95",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.951",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por meio de subconta - registrado diretamente no patrimônio líqiudo - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.952",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida não controlado por meio de subconta - registrado em conta de patrimônio líquido - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.953",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - não registrado em conta de patrimônio líquido - perda - realização do ativo da investida ou liquidação ou baixa do passivo da investida",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.954",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - não registrado em conta de patrimônio líquido - perda - alienação ou liquidação da participação societária",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.955",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - registrado em conta de patrimônio líquido - perda - realização do ativo da investida ou liquidação ou baixa do passivo da investida",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.956",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - AVJ na investida controlado por subconta - registrado em conta de patrimônio líquido - perda - alienação ou liquidação da participação societária",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.957",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa de mais-valia considerada contabilmente no custo do ativo ou no valor do passivo no caso de aquisição de controle",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.958",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - redução da variação negativa do ágio por rentabilidade futura no caso de aquisição de controle",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.959",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva de menos-valia considerada contabilmente no custo do ativo ou no valor do passivo no caso de aquisição de controle",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.960",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - ganho decorrente de avaliação da participação societária anterior com base no valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.961",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - ganho decorrente de excesso do valor justo dos ativos líquidos da investida, na proporção da participação anterior, em relação ao valor dessa participação avaliada a valor justo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.962",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação negativa de mais-valia considerada contabilmente no custo do ativo ou no valor do passivo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.963",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - redução da variação negativa do ágio por rentabilidade futura",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.964",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - aquisição em estágios - realização, baixa ou liquidação da variação positiva de menos-valia considerada contabilmente no custo do ativo ou no valor do passivo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.965",
+"descricao": "(-) Investimento avaliado pelo valor de patrimônio líquido - incorporação, fusão e cisão - regra de transição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.966",
+"descricao": "(-) Combinação de negócios, exceto investimento avaliado pelo valor de patrimônio líquido",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.967",
+"descricao": "(-) Resultados positivos não realizados nas operações intercompanhias",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "100.968",
+"descricao": "(-) Resultados negativos não realizados nas operações intercompanhias",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "101",
+"descricao": "(-) Variação cambial ativa - regra geral",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102",
+"descricao": "(-) Variação cambial passiva - regra geral",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.05",
+"descricao": "(-) Variação cambial - regra geral - mudança de regime de caixa para competência",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.10",
+"descricao": "(-) Variação cambial sobre juros a apropriar decorrentes de ajuste a valor presente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.15",
+"descricao": "(-) Variação cambial - aumento nas receitas financeiras decorrentes de ajuste a valor presente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.20",
+"descricao": "(-) Variação cambial - redução nas despesas financeiras decorrentes de ajuste a valor presente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.25",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - investimentos não avaliados pela equivalência patrimonial que tenham sido excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "102.30",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - excluídos nos primeiro, segundo e terceiro trimestres",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "103",
+"descricao": "(-) Incentivo fiscal - pesquisas tecnológicas e desenvolvimento de inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "105",
+"descricao": "(-) Prêmio da emissão de debêntures",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "105.05",
+"descricao": "(-) Impostos e contribuições com exigibilidade suspensa",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "106",
+"descricao": "(-) Doações e subvenções para investimentos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "106.05",
+"descricao": "(-) Doações e subvenções - Art. 30 da Lei nº 12.350/2010",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "106.10",
+"descricao": "(-) Doações e Subvenções para investimentos Habilitadas para Crédito Fiscal de IRPJ - Lei nº 14.789/2023",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "107",
+"descricao": "(-) Realização de receitas originárias de planos de benefícios administrados por entidades fechadas de previdência complementar",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "108",
+"descricao": "(-) Receitas de subvenções governamentais para pesquisa e desenvolvimento de produtos e processos inovadores em empresas e entidades nacionais",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "109",
+"descricao": "(-) Receitas de subvenções governamentais para remuneração de pesquisadores empregados em atividades de inovação tecnológica em empresas no país",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "111",
+"descricao": "(-) Cooperativas",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "112",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - RET",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "112.10",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - RET - PMCMV",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "113",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - construção no âmbito do PMCMV",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "114",
+"descricao": "(-) Incentivo fiscal - pagamento unificado de tributos - RET - estabelecimento de educação infantil",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "115",
+"descricao": "(-) Parcela dos lucros de contratos de construção por empreitada ou fornecimento, celebrados com pessoa jurídica de direito público",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "116",
+"descricao": "(-) Aporte do poder público",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "117",
+"descricao": "(-) Juros produzidos por NTN (Lei nº 10.179/2001)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "117.05",
+"descricao": "(-) Juros produzidos por NTN",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "117.10",
+"descricao": "(-) Aquisição de bens e direitos no âmbito do PND",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "118",
+"descricao": "(-) Incentivo fiscal - pesquisas tecnológicas e desenvolvimento de inovação tecnológica (Lei 11.196/05, art. 19, § 1º)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "118.10",
+"descricao": "(-) Incentivo fiscal - pesquisas tecnológicas e desenvolvimento de inovação tecnológica (Lei 11.196/05, art. 19, § 3º)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "119",
+"descricao": "(-) Incentivo fiscal - pesquisa científica e tecnológica e de inovação tecnológica (Lei 11.196/05, art. 19A)",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121.05",
+"descricao": "(-) Incentivo fiscal - depreciação acelerada incentivada - inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "121.15",
+"descricao": "(-) Incentivo fiscal - gastos com desenvolvimento de inovação tecnológica",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "122.05",
+"descricao": "(-) Incentivo fiscal - crédito presumido de IPI do programa INOVAR-AUTO",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "128",
+"descricao": "(-) Incentivo fiscal - Depreciação acelerada - máquinas, equipamentos, aparelhos e instrumentos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "128.05",
+"descricao": "(-) Incentivo fiscal - Depreciação acelerada - máquinas, os equipamentos, os aparelhos e os instrumentos do ativo não circulante classificados como imobilizados e sujeitos a desgaste pelo uso, por causas naturais ou por obsolescência",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "131.05",
+"descricao": "(-) Operações realizadas em mercados de liquidação futura - resultados positivos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "131.10",
+"descricao": "(-) Operações realizadas em mercados de liquidação futura - resultados negativos incorridos reconhecidos na contabilidade antes da liquidação do contrato, cessão ou encerramento da posição",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134",
+"descricao": "(-) Arrendamento mercantil - PJ arrendadora",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.01",
+"descricao": "(-) Arrendamento mercantil - PJ arrendatária - contraprestações pagas ou creditadas de contratos de arrendamento",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.05",
+"descricao": "(-) Arrendamento mercantil - PJ arrendadora - contrato não tipificado como arrendamento mercantil financeiro",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.15",
+"descricao": "(-) Arrendamento mercantil - PJ arrendatária - contraprestações pagas ou creditadas de contratos não tipificados como arrendamento",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.20",
+"descricao": "(-) Avaliação a valor justo - subscrição - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.25",
+"descricao": "(-) Avaliação a valor justo - subscrição - ganho - sem subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.30",
+"descricao": "(-) Avaliação a valor justo - subscrição - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.35",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - perda",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "134.40",
+"descricao": "(-) Avaliação a valor justo - subscrição - perda",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "135",
+"descricao": "(-) Juros de empréstimos - custos de empréstimos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "136.05",
+"descricao": "(-) Atividade imobiliária - permuta - lucro bruto decorrente da avaliação a valor justo das unidades permutadas",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "137",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "137.05",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho - sem subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "137.10",
+"descricao": "(-) Avaliação a valor justo - ativo ou passivo da pessoa jurídica - ganho",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "141",
+"descricao": "(-) Ajuste a valor presente de ativo - venda",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "141.05",
+"descricao": "(-) Ajuste a valor presente de ativo - outras operações",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142",
+"descricao": "(-) Ajuste a valor presente de passivo - incisos I, II e III do art. 5º da Lei nº 12.973/2014.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142.05",
+"descricao": "(-) Ajuste a valor presente de passivo - incisos IV e V do art. 5º da Lei nº 12.973/2014.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142.10",
+"descricao": "(-) Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "142.15",
+"descricao": "(-) Ajuste a valor presente de passivo - outras operações que não sejm aquisição a prazo - relacionado a uma despesa ou custo.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.05",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - realização de diferença negativa entre valores de ativo controlada em subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.10",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - baixa ou liquidação de diferença positiva entre valores de passivo controlada em subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.15",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - ativo diferido - realização de diferença negativa entre valores de ativo diferido controlada em subconta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "143.20",
+"descricao": "(-) Adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014 - ativo diferido - realização de diferença negativa entre valores de ativo diferido não reconhecida contabilmente na data da adoção inicial",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "145",
+"descricao": "(-) Atividade imobiliária - diferimento da tributação - ajustes pertinentes ao reconhecimento do lucro bruto",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "146",
+"descricao": "(-) Despesa com emissão de ações",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "146.01",
+"descricao": "(-) Despesa com instrumentos de capital ou de dívida subordinada",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "147",
+"descricao": "(-) Despesas pré-operacionais",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "154",
+"descricao": "(-) Contratos de longo prazo - divergência de critério - ajuste da diferença dos critérios adotados no § 1º do art. 10 do Decreto-Lei nº 1.598, de 1977 em contratos de longo prazo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "155",
+"descricao": "(-) Provisões ou perdas estimadas - teste de recuperabilidade - alienação ou baixa do bem correspondente",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "155.05",
+"descricao": "(-) Provisões ou perdas estimadas - teste de recuperabilidade - reversão",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "156",
+"descricao": "(-) Pagamento baseado em ações apropriado como despesa ou custo",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "157",
+"descricao": "(-) Contratos de concessão de serviços públicos - realização de ativo intangível representativo do direito",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "157.05",
+"descricao": "(-) Contratos de concessão de serviços públicos - recebimento de ativo financeiro",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "157.10",
+"descricao": "(-) Contratos de concessão de serviços públicos - apropriação de receitas financeiras decorrentes de ajuste a valor presente do ativo financeiro",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "159",
+"descricao": "(-) CPC 47 - Ajustes de Receita Bruta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "159.05",
+"descricao": "(-) CPC 47 - Ajustes de Custos/Despesas",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "159.10",
+"descricao": "(-) CPC 47 - Ajustes de Outras Receitas/Outros Resultados",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "161",
+"descricao": "(-) Depreciação - diferença entre as depreciações contábil e fiscal",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "163",
+"descricao": "(-) Provisões ou perdas estimadas - gastos com desmontagem",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "164",
+"descricao": "(-) Outros ajustes decorrentes de modificação ou adoção de métodos e critérios contábeis por meio dos atos administrativos, conforme estabelecido no parágrafo único do art. 58, da Lei nº 12.973/2014",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166",
+"descricao": "(-) Contratos de concessão de serviços públicos - diferença positiva - adoção inicial dos arts. 1º a 71 da Lei nº 12.973/2014",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.01",
+"descricao": "(-) Lucros de participações em controladas e coligadas domiciliadas no Brasil, no caso do art. 85 da Lei nº 12.973/2014",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.03",
+"descricao": "(-) Juros sobre o capital próprio",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.05",
+"descricao": "(-) Ganho de capital - recebimento após o término do ano-calendário seguinte ao da contratação",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.10",
+"descricao": "(-) Perdas no recebimento de créditos - PJ credora - encargos financeiros incidentes sobre o crédito vencido e não recebido contabilizado como receita",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.15",
+"descricao": "(-) Encargos incidentes sobre o débito vencido e não pago deduzidos como despesa a serem excluídos no período de apuração em que ocorrer a quitação do débito por qualquer forma",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.20",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - Preços de Transferência",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.21",
+"descricao": "(-) Lucros, rendimentos e ganhos de capital auferidos no exterior - Subcaptalização",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.25",
+"descricao": "(-) Programas de estímulo à solicitação de documento fiscal",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.35",
+"descricao": "(-) Ajustes de exercícios anteriores - lançamentos extemporâneos",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.45",
+"descricao": "(-) Ganho decorrente da mensuração de ativo pelo valor de liquidação",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.50",
+"descricao": "(-) Perda decorrente da mensuração de ativo pelo valor de liquidação - Realização",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.55",
+"descricao": "(-) Despesa estimada para realização do ativo - Entidade em Liquidação - Realização",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.60",
+"descricao": "(-) Ganho decorrente do reconhecimento de ativo não registrado até a data de início de liquidação",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.65",
+"descricao": "(-) Perda decorrente da baixa de ativo registrado até a data de início de liquidação - Efetiva saída do ativo do patrimônio da pessoa jurídica ou da extinção desta",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.70",
+"descricao": "(-) Gastos ativados no imobilizado/intangível na atividade de exploração de petróleo e gás natural",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.75",
+"descricao": "(-) Exaustão Acelerada dos gastos com o desenvolvimento da produção dos campos de petróleo e gás natural",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.85",
+"descricao": "(-) Depreciação - diferença entre as depreciações contábil e fiscal - Art. 6º da IN RFB nº 1.778/2017",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.90",
+"descricao": "(-) Receitas atinentes à atualização pela taxa Selic em razão de repetição de indébito tributário.",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "166.95",
+"descricao": "(-) Incentivo fiscal - Regime Especial de Reintegração de Valores Tributários para as Empresas Exportadoras - REINTEGRA (Lei 13.043/2014, art. 22)0",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "167",
+"descricao": "(-) Outras exclusões - com indicador de relacionamento 1, 2 ou 3",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "167.01",
+"descricao": "(-) Outras exclusões - qualquer indicador de relacionamento",
+"tipo": "E",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "168",
+"descricao": "SOMA DAS EXCLUSÕES (CSLL)",
+"tipo": "E",
+"relacao_zero": "",
+"valor_zero": "0"
+},
+{
+"codigo": "169",
+"descricao": "BASE DE CÁLCULO ANTES DA COMPENSAÇÃO DE BC NEGATIVA DO PRÓPRIO PERÍODO DE APURAÇÃO",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "170",
+"descricao": "(-) Compensação da Base de Cálculo Negativa do Próprio Período - Atividade Rural",
+"tipo": "E",
+"relacao_zero": "",
+"valor_zero": "0"
+},
+{
+"codigo": "171",
+"descricao": "BASE DE CÁLCULO ANTES DA COMPENSAÇÃO DE BC NEGATIVA DE PERÍODOS ANTERIORES",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+},
+{
+"codigo": "172",
+"descricao": "COMPENSAÇÃO DE BASE DE CÁLCULO NEGATIVA DA CSLL DE PERÍODOS DE APURAÇÃO ANTERIORES",
+"tipo": "",
+"relacao_zero": "",
+"valor_zero": ""
+},
+{
+"codigo": "173",
+"descricao": "(-) Compensação de Base de Cálculo Negativa da CSLL de Períodos Anteriores - Atividades em Geral",
+"tipo": "P",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "174",
+"descricao": "(-) Compensação de Base de Cálculo Negativa da CSLL de Períodos Anteriores - Atividade Rural",
+"tipo": "P",
+"relacao_zero": "4",
+"valor_zero": "0"
+},
+{
+"codigo": "175",
+"descricao": "BASE DE CÁLCULO DA CSLL",
+"tipo": "L",
+"relacao_zero": "",
+"valor_zero": "0,00"
+}
+],
+"N500": [
+{
+"codigo": "1",
+"descricao": "Valor da base de cálculo do IRPJ",
+"valor_zero": "0,00"
+},
+{
+"codigo": "2",
+"descricao": "Valor da base de cálculo do IRPJ - Estimativa com base na receita bruta",
+"valor_zero": "0"
+}
+],
+"N630": [
+{
+"codigo": "1",
+"descricao": "BASE DE CÁLCULO DO IRPJ",
+"valor_zero": "0,00"
+},
+{
+"codigo": "2",
+"descricao": "IMPOSTO SOBRE O LUCRO REAL",
+"valor_zero": ""
+},
+{
+"codigo": "3",
+"descricao": "À Alíquota de 15%",
+"valor_zero": "0,00"
+},
+{
+"codigo": "4",
+"descricao": "Adicional",
+"valor_zero": "0,00"
+},
+{
+"codigo": "5",
+"descricao": "DEDUÇÕES",
+"valor_zero": ""
+},
+{
+"codigo": "6",
+"descricao": "(-)Operações de Caráter Cultural e Artístico",
+"valor_zero": "0,00"
+},
+{
+"codigo": "8",
+"descricao": "(-)Programa de Alimentação do Trabalhador",
+"valor_zero": "0,00"
+},
+{
+"codigo": "9",
+"descricao": "(-)Desenvolvimento Tecnológico Industrial / Agropecuário",
+"valor_zero": "0,00"
+},
+{
+"codigo": "10",
+"descricao": "(-)Atividade Audiovisual",
+"valor_zero": "0,00"
+},
+{
+"codigo": "11",
+"descricao": "(-)Fundos dos Direitos da Criança e do Adolescente",
+"valor_zero": "0,00"
+},
+{
+"codigo": "12",
+"descricao": "(-)Fundos Nacional, Estaduais ou Municipais do Idoso (Lei nº 12.213/2010, art. 3º)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "13",
+"descricao": "(-)Atividades de Caráter Desportivo",
+"valor_zero": "0,00"
+},
+{
+"codigo": "14",
+"descricao": "(-)Programa Nacional de Apoio à Atenção Oncológica - PRONON (Lei nº 12.715/2012, arts. 1º e 4º)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "15",
+"descricao": "(-)Programa Nacional de Apoio à Atenção da Saúde da Pessoa com Deficiência - PRONAS/PCD (Lei nº 12.715/2012, arts. 3º e 4º)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16",
+"descricao": "(-)Valor da Remuneração da Prorrogação da Licença-Maternidade e da Licença-Paternidade (Lei nº 11.770/2008, art. 5º)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16.01",
+"descricao": "(-)Crédito Presumido de 9% Sobre a Parcela dos Lucros Auferidos no Exterior (Art. 28, da Instrução Normativa 1.520/2014)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16.04",
+"descricao": "(-)Imposto Sobre a Renda Pago no Exterior pela Controlada Direta ou Indireta, no Caso do Art. 87 da Lei nº 12.973/2014",
+"valor_zero": "0"
+},
+{
+"codigo": "16.05",
+"descricao": "(-)Imposto Sobre a Renda Retido na Fonte no Exterior Incidente Sobre os Dividendos no Caso do Art. 88 da Lei nº 12.973/2014",
+"valor_zero": "0"
+},
+{
+"codigo": "16.06",
+"descricao": "(-) Programa Rota 2030 - Mobilidade e Logística - Despesa Operacional do Período (Art. 11 da Lei nº 13.755/2018)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16.07",
+"descricao": "(-) Programa Rota 2030 - Mobilidade e Logística - Parcela Excedente de Períodos Anteriores (Art. 11, § 3º da Lei nº 13.755/2018)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16.10",
+"descricao": "(-) Incentivo a Projetos de Reciclagem (Art. 3º, da Lei nº 14.260/2021)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16.50",
+"descricao": "(-) Outras Deduções",
+"valor_zero": "0,00"
+},
+{
+"codigo": "17",
+"descricao": "(-)Isenção e Redução do Imposto",
+"valor_zero": "0,00"
+},
+{
+"codigo": "18",
+"descricao": "(-)Redução por Reinvestimento",
+"valor_zero": "0,00"
+},
+{
+"codigo": "19",
+"descricao": "(-)Imposto Pago no Exterior sobre Lucros, Rendimentos e Ganhos de Capital",
+"valor_zero": "0,00"
+},
+{
+"codigo": "20",
+"descricao": "(-)Imposto de Renda Retido na Fonte",
+"valor_zero": "0,00"
+},
+{
+"codigo": "21",
+"descricao": "(-)Imposto de Renda Retido na Fonte por Órgãos, Autarquias e Fundações Federais (Lei nº 9.430/1996, art. 64)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "22",
+"descricao": "(-)Imposto de Renda Retido na Fonte pelas Demais Entidades da Administração Pública Federal (Lei n° 10.833/2003, art. 34)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "23",
+"descricao": "(-)Imposto Pago Incidente sobre Ganhos no Mercado de Renda Variável",
+"valor_zero": "0,00"
+},
+{
+"codigo": "24",
+"descricao": "(-)Imposto de Renda Mensal Efetivamente Pago por Estimativa",
+"valor_zero": "0"
+},
+{
+"codigo": "25",
+"descricao": "(-)Imposto de Renda Efetivamente Parcelado Referente a Estimativas Mensais",
+"valor_zero": "0"
+},
+{
+"codigo": "26",
+"descricao": "IMPOSTO DE RENDA A PAGAR",
+"valor_zero": "0,00"
+},
+{
+"codigo": "27",
+"descricao": "IMPOSTO DE RENDA SOBRE A DIFERENÇA ENTRE O CUSTO ORÇADO E O CUSTO EFETIVO",
+"valor_zero": "0,00"
+},
+{
+"codigo": "28",
+"descricao": "IMPOSTO DE RENDA POSTERGADO DE PERÍODOS DE APURAÇÃO ANTERIORES",
+"valor_zero": "0,00"
+},
+{
+"codigo": "29",
+"descricao": "Crédito Fiscal de IRPJ - MP nº 1.185/2023",
+"valor_zero": "0,00"
+}
+],
+"N650": [
+{
+"codigo": "1",
+"descricao": "Valor da Base de Cálculo da CSLL",
+"valor_zero": "0,00"
+},
+{
+"codigo": "2",
+"descricao": "Valor da Base de Cálculo da CSLL - Estimativa com Base na Receita Bruta",
+"valor_zero": "0"
+}
+],
+"N670": [
+{
+"codigo": "1",
+"descricao": "BASE DE CÁLCULO DA CSLL",
+"valor_zero": "0,00"
+},
+{
+"codigo": "2",
+"descricao": "Contribuição Social sobre o Lucro Líquido por Atividade",
+"valor_zero": "0,00"
+},
+{
+"codigo": "3",
+"descricao": "Adição de Créditos de CSLL sobre Depreciação Utilizados Anteriormente (Lei nº 11.051/2004, art. 1º, §§ 7º, 11 e 12)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "4",
+"descricao": "TOTAL DA CONTRIBUIÇÃO SOCIAL SOBRE O LUCRO LÍQUIDO",
+"valor_zero": "0,00"
+},
+{
+"codigo": "5",
+"descricao": "DEDUÇÕES",
+"valor_zero": ""
+},
+{
+"codigo": "6",
+"descricao": "(-)Recuperação de Crédito de CSLL (MP nº 1.807/1999, art. 8º)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "7",
+"descricao": "(-)Créditos sobre Depreciação de Bens do Ativo Imobilizado (Lei nº 11.051/2004, art. 1º)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "8",
+"descricao": "(-) Isenção sobre o Lucro da Exploração Relativo ao Prouni",
+"valor_zero": "0,00"
+},
+{
+"codigo": "9",
+"descricao": "(-) Isenção sobre o Lucro da Exploração de Eventos da Fifa",
+"valor_zero": "0,00"
+},
+{
+"codigo": "10",
+"descricao": "(-) Isenção sobre o Lucro da Exploração da Atividade de Serviços SPE Eventos da Fifa",
+"valor_zero": "0,00"
+},
+{
+"codigo": "11",
+"descricao": "(-) Isenção sobre o Lucro da Exploração de Eventos do CIO",
+"valor_zero": "0,00"
+},
+{
+"codigo": "12",
+"descricao": "(-) Isenção sobre o Lucro da Exploração da Atividade de Serviços - SPE - Eventos do CIO",
+"valor_zero": "0,00"
+},
+{
+"codigo": "12.20",
+"descricao": "(-) Isenção sobre o Lucro da Exploração do Programa Emergencial de Retomada do Setor de Eventos (Perse)",
+"periodos": [
+"T01"
+],
+"valor_zero": "0,00"
+},
+{
+"codigo": "13",
+"descricao": "(-)Bônus de Adimplência Fiscal (Lei nº 10.637/2002, art. 38)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "13.01",
+"descricao": "(-) Programa Rota 2030 - Mobilidade e Logística - Despesa Operacional do Período (Art. 11 da Lei nº 13.755/2018)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "13.02",
+"descricao": "(-) Programa Rota 2030 - Mobilidade e Logística - Parcela Excedente de Períodos Anteriores (Art. 11, § 3º da Lei nº 13.755/2018)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "14",
+"descricao": "(-)Imposto Pago no Exterior sobre Lucros, Rendimentos e Ganhos de Capital (MP nº 1.858-6/1999, art. 19)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "14.03",
+"descricao": "(-)Imposto Sobre a Renda Pago no Exterior pela Controlada Direta ou Indireta, no Caso do Art. 87 da Lei nº 12.973/2014",
+"valor_zero": "0"
+},
+{
+"codigo": "14.04",
+"descricao": "(-)Imposto Sobre a Renda Retido na Fonte no Exterior Incidente Sobre os Dividendos no Caso do Art. 88 da Lei nº 12.973/2014",
+"valor_zero": "0"
+},
+{
+"codigo": "15",
+"descricao": "(-)CSLL Retida na Fonte por Órgãos, Autarquias e Fundações Federais (Lei nº 9.430/1996, art. 64)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "16",
+"descricao": "(-)CSLL Retida na Fonte pelas Demais Entidades da Administração Pública Federal (Lei n° 10.833/2003, art. 34)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "17",
+"descricao": "(-)CSLL Retida na Fonte por Pessoas Jurídicas de Direito Privado (Lei n° 10.833/2003, art. 30)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "18",
+"descricao": "(-)CSLL Retida na Fonte por Órgãos, Autarquias e Fundações dos Estados, Distrito Federal e Municípios (Lei n° 10.833/2003, art. 33)",
+"valor_zero": "0,00"
+},
+{
+"codigo": "19",
+"descricao": "(-)CSLL Mensal Efetivamente Paga por Estimativa",
+"valor_zero": "0"
+},
+{
+"codigo": "20",
+"descricao": "(-)CSLL Efetivamente Parcelada Referente a Estimativas Mensais",
+"valor_zero": "0"
+},
+{
+"codigo": "21",
+"descricao": "CSLL A PAGAR",
+"valor_zero": "0,00"
+},
+{
+"codigo": "22",
+"descricao": "CSLL SOBRE A DIFERENÇA ENTRE O CUSTO ORÇADO E O CUSTO EFETIVO",
+"valor_zero": "0,00"
+},
+{
+"codigo": "23",
+"descricao": "CSLL POSTERGADA DE PERÍODOS DE APURAÇÃO ANTERIORES",
+"valor_zero": "0,00"
+}
+]
+}
+}
