@@ -108,7 +108,7 @@ def test_erros_e_tela(client, app):
         db.session.commit()
     with pytest.raises(ecf_lalur.ErroECF, match="4º trimestre"):
         _gerar(app, eid)
-    assert "LALUR na ECF" in client.get("/empresas").get_data(as_text=True)  # menu Ferramentas
+    assert "Exportar LALUR para ECF" in client.get("/empresas").get_data(as_text=True)  # menu Ferramentas
     html = client.get("/ferramentas/ecf-lalur").get_data(as_text=True)
     assert "EMPRESA TESTE LTDA" in html and 'name="empresa"' in html
     assert f"/ferramentas/ecf-lalur?empresa={eid}" in client.get(f"/lalur/{eid}?ano=2025").get_data(as_text=True)
