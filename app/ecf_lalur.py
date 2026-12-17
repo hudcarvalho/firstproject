@@ -13,7 +13,9 @@ como o PVA grava.
 
 Contas da Parte B: o saldo de abertura do LALUR (antes da 1ª apuração no sistema) vira a conta
 "12.AAAA" (AAAA = ano anterior à 1ª apuração); o prejuízo/base negativa gerado em cada ano vira a
-conta "AAAA". A compensação consome primeiro a conta mais antiga.
+conta "AAAA", com data de criação no fim do trimestre do primeiro prejuízo do ano (regra do PVA: a
+conta do prejuízo "do próprio período" tem de ser desse período). A compensação consome primeiro a
+conta mais antiga.
 """
 import json
 import os
@@ -110,6 +112,12 @@ class ParteB:
         return baixas
 
 
+def _fim_periodo(ano, periodo):
+    """DDMMAAAA do último dia do trimestre (periodo 1-4) ou do ano (0)."""
+    fim = {1: "3103", 2: "3006", 3: "3009", 4: "3112", 0: "3112"}[periodo]
+    return f"{fim}{ano}"
+
+
 def _desc_conta(tributo, ano, abertura):
     if tributo == "I":
         return f"PREJUIZO FISCAL REF. {ano}" if abertura else f"PREJUÍZO FISCAL DO EXERCÍCIO DE {ano}"
@@ -155,7 +163,9 @@ def _simular(empresa, ano):
             antes = {c.codigo: c.saldo for c in partes[t].contas}
             tri.baixas[t] = partes[t].compensar(trib.compensacao)
             if trib.gerado:
-                c = partes[t].conta(str(a.ano), _desc_conta(t, a.ano, False), f"3112{a.ano}")
+                # a conta do prejuízo do ano nasce no período do primeiro prejuízo: a data dela é o fim desse
+                # período (o PVA exige que a conta "do próprio período" seja desse período)
+                c = partes[t].conta(str(a.ano), _desc_conta(t, a.ano, False), _fim_periodo(a.ano, a.periodo))
                 c.saldo += trib.gerado
                 tri.gerado[t] = (c, trib.gerado)
             if a.ano == ano:
