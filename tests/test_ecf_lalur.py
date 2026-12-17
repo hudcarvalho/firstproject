@@ -107,15 +107,18 @@ def test_erros_e_tela(client, app):
         db.session.commit()
     with pytest.raises(ecf_lalur.ErroECF, match="4º trimestre"):
         _gerar(app, eid)
-    assert "Levar o LALUR para a ECF" in client.get(f"/lalur/{eid}?ano=2025").get_data(as_text=True)
-    r = client.post(f"/lalur/{eid}/ecf?ano=2025", data={"arquivo": (BytesIO(_ecf_sem_lalur()), "ECF77.TXT")},
-                    content_type="multipart/form-data", follow_redirects=True)
+    assert "LALUR na ECF" in client.get("/empresas").get_data(as_text=True)  # menu Ferramentas
+    html = client.get("/ferramentas/ecf-lalur").get_data(as_text=True)
+    assert "EMPRESA TESTE LTDA" in html and 'name="empresa"' in html
+    assert f"/ferramentas/ecf-lalur?empresa={eid}" in client.get(f"/lalur/{eid}?ano=2025").get_data(as_text=True)
+    r = client.post("/ferramentas/ecf-lalur", data={"empresa": eid, "arquivo": (BytesIO(_ecf_sem_lalur()), "ECF77.TXT")},
+                    content_type="multipart/form-data")
     assert "4º trimestre" in r.get_data(as_text=True)
 
 
 def test_download(client, app):
     eid = _empresa(app)
-    r = client.post(f"/lalur/{eid}/ecf?ano=2025", data={"arquivo": (BytesIO(_ecf_sem_lalur()), "ECF77.TXT")},
+    r = client.post("/ferramentas/ecf-lalur", data={"empresa": eid, "arquivo": (BytesIO(_ecf_sem_lalur()), "ECF77.TXT")},
                     content_type="multipart/form-data")
     assert r.status_code == 200 and "ECF77_com_LALUR.txt" in r.headers["Content-Disposition"]
     assert b"|M300|175|LUCRO REAL|" in r.data
