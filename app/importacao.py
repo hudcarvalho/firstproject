@@ -2,7 +2,7 @@
 
 Fluxo: `ler_planilha` → `analisar` (gera a prévia, sem gravar nada) → `aplicar` (grava).
 Colunas reconhecidas pelo cabeçalho: Código, Nome/Razão social, CNPJ, Regime/Tributação,
-Responsável e Observações. As demais são ignoradas.
+Responsável (ou "Resp. Contábil", como sai na exportação) e Observações. As demais são ignoradas.
 """
 import csv
 import io
@@ -25,7 +25,8 @@ CABECALHOS = {
     "nome": "nome", "razao social": "nome", "razao": "nome", "empresa": "nome", "cliente": "nome",
     "cnpj": "cnpj", "cnpj/cpf": "cnpj", "documento": "cnpj",
     "regime": "regime", "tributacao": "regime", "regime tributario": "regime",
-    "responsavel": "responsavel",
+    "responsavel": "responsavel", "responsavel contabil": "responsavel",
+    "resp. contabil": "responsavel", "resp contabil": "responsavel",  # como sai em "Exportar Excel"
     "grupo economico": "grupo", "grupo": "grupo", "grupo empresarial": "grupo",
     "observacoes": "observacoes", "observacao": "observacoes", "obs": "observacoes", "obs.": "observacoes",
 }
