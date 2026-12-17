@@ -723,6 +723,33 @@ def exportar(id, ano):
                     headers={"Content-Disposition": f'attachment; filename="{nome}"'})
 
 
+@bp.post("/<int:id>/ecf")
+def ecf(id):
+    """Recebe o TXT da ECF (sem o LALUR) e devolve o TXT com os blocos M e N preenchidos."""
+    from pathlib import Path
+
+    from flask import Response
+
+    from . import ecf_lalur
+
+    empresa = _empresa(id)
+    if (r := _exige_lucro_real(empresa)):
+        return r
+    arquivo = request.files.get("arquivo")
+    ano = _ano()
+    if not arquivo or not arquivo.filename:
+        flash("Escolha o arquivo TXT da ECF.", "warning")
+        return redirect(url_for("lalur.empresa", id=id, ano=ano))
+    try:
+        conteudo = ecf_lalur.gerar(arquivo.read(), empresa)
+    except ecf_lalur.ErroECF as e:
+        flash(str(e), "danger")
+        return redirect(url_for("lalur.empresa", id=id, ano=ano))
+    nome = "".join(c if c.isalnum() or c in "-_." else "_" for c in Path(arquivo.filename).stem)[:80] or "ECF"
+    return Response(conteudo, mimetype="text/plain",
+                    headers={"Content-Disposition": f'attachment; filename="{nome}_com_LALUR.txt"'})
+
+
 # ---------------------------------------------------------------- dados para o DARF
 
 # ---------------------------------------------------------------- lucro do grupo econômico
