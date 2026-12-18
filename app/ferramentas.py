@@ -1,4 +1,4 @@
-"""Ferramentas avulsas do escritório (converter PDF em Excel, Excel em TXT)."""
+"""Ferramentas avulsas do escritório (converter PDF em Excel, Excel em TXT, LALUR na ECF, transferência de saldos)."""
 from io import BytesIO
 from pathlib import Path
 
@@ -150,3 +150,43 @@ def ecf_lalur():
                 return Response(conteudo, mimetype="text/plain",
                                 headers={"Content-Disposition": f'attachment; filename="{nome}_com_LALUR.txt"'})
     return render_template("ferramentas/ecf_lalur.html", empresas=empresas, escolhida=escolhida)
+
+
+@bp.route("/transferencia-saldos", methods=["GET", "POST"])
+def transferencia_saldos():
+    """Balancete em PDF -> TXT que zera os participantes de cada conta contra o participante estourado.
+    O arquivo não fica guardado no sistema."""
+    import re
+
+    from . import transferencia_saldos as ts
+
+    form = {"codigo": (request.form.get("codigo") or ts.CODIGO_PADRAO).strip(),
+            "data": (request.form.get("data") or "").strip(),
+            "principal": (request.form.get("principal") or "").strip().lstrip("0")}
+    if request.method == "POST":
+        arquivo = request.files.get("arquivo")
+        if not arquivo or not arquivo.filename:
+            flash("Escolha o balancete em PDF.", "warning")
+        elif not form["codigo"].isdigit():
+            flash("O código do histórico deve ter apenas números.", "danger")
+        elif form["principal"] and not form["principal"].isdigit():
+            flash("O participante principal deve ser o código (apenas números).", "danger")
+        elif form["data"] and not re.fullmatch(r"\d{2}/\d{2}/\d{4}", form["data"]):
+            flash("Informe a data no formato DD/MM/AAAA.", "danger")
+        else:
+            conteudo = arquivo.read()
+            if not conteudo.startswith(b"%PDF"):
+                flash("O arquivo escolhido não é um PDF.", "danger")
+            else:
+                try:
+                    txt, resumo = ts.gerar(conteudo, codigo=form["codigo"], data=form["data"] or None,
+                                           principal=form["principal"] or None)
+                except ts.ErroBalancete as e:
+                    flash(str(e), "danger")
+                else:
+                    resposta = send_file(BytesIO(txt), as_attachment=True, mimetype="text/plain",
+                                         download_name=f"{_nome_saida(arquivo.filename, 'balancete')}_transferencia.txt")
+                    resposta.headers["X-Resumo"] = "; ".join(
+                        f"conta {r['conta']}: {r['zerados']} participantes -> {r['principal'].codigo}" for r in resumo)
+                    return resposta
+    return render_template("ferramentas/transferencia_saldos.html", form=form)

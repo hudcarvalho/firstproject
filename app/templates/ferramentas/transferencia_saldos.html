@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Transferir saldos de participantes{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Transferir saldos de participantes</h1>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width: 760px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label" for="arquivo">Balancete em PDF (clientes e/ou fornecedores, com o saldo atual)</label>
+      <input class="form-control" type="file" name="arquivo" id="arquivo" accept=".pdf,.PDF" required>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-sm-4">
+        <label class="form-label" for="principal">Participante principal</label>
+        <input class="form-control" name="principal" id="principal" value="{{ form.principal }}" inputmode="numeric" placeholder="automático">
+        <div class="form-text">Vazio = o que está mais estourado (ex.: 219).</div>
+      </div>
+      <div class="col-sm-4">
+        <label class="form-label" for="data">Data do lançamento</label>
+        <input class="form-control" name="data" id="data" value="{{ form.data }}" placeholder="data final do balancete">
+        <div class="form-text">DD/MM/AAAA. Vazio = data final do balancete.</div>
+      </div>
+      <div class="col-sm-4">
+        <label class="form-label" for="codigo">Código do histórico</label>
+        <input class="form-control" name="codigo" id="codigo" value="{{ form.codigo }}" inputmode="numeric" required>
+      </div>
+    </div>
+    <p class="small text-muted mb-2">Para empresas sem controle de clientes e fornecedores, em que as notas são lançadas em cada
+      participante e a baixa é feita num participante só. O sistema gera o TXT de importação que <strong>zera todos os
+      participantes</strong> de cada conta do balancete contra o participante principal: no fim, o saldo da conta fica só nele.
+      O arquivo é processado na hora e não fica guardado no sistema.</p>
+    <ul class="small text-muted mb-0">
+      <li>Clientes (saldo devedor): débito no principal e crédito no participante. Fornecedores (saldo credor): débito no
+        participante e crédito no principal. Participantes com saldo invertido saem ao contrário, para zerar também.</li>
+      <li>Layout: <code>sequência,data,débito,crédito,valor,código,histórico,,participante</code>, uma linha para cada lado,
+        com o histórico “TRANSFERENCIA DE SALDO - nome do participante”.</li>
+      <li>O participante é o número do fim da classificação (01.1.2.01.000073324 → 73324).</li>
+    </ul>
+  </div>
+  <div class="card-footer"><button class="btn btn-success">Gerar TXT</button></div>
+</form>
+{% endblock %}
