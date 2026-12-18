@@ -162,7 +162,8 @@ def transferencia_saldos():
 
     form = {"codigo": (request.form.get("codigo") or ts.CODIGO_PADRAO).strip(),
             "data": (request.form.get("data") or "").strip(),
-            "principal": (request.form.get("principal") or "").strip().lstrip("0")}
+            "principal": (request.form.get("principal") or "").strip().lstrip("0"),
+            "historico": request.form.get("historico") if request.form.get("historico") in ts.FORMATOS else "manter"}
     if request.method == "POST":
         arquivo = request.files.get("arquivo")
         if not arquivo or not arquivo.filename:
@@ -180,7 +181,7 @@ def transferencia_saldos():
             else:
                 try:
                     txt, resumo = ts.gerar(conteudo, codigo=form["codigo"], data=form["data"] or None,
-                                           principal=form["principal"] or None)
+                                           principal=form["principal"] or None, formato=form["historico"])
                 except ts.ErroBalancete as e:
                     flash(str(e), "danger")
                 else:
@@ -189,4 +190,4 @@ def transferencia_saldos():
                     resposta.headers["X-Resumo"] = "; ".join(
                         f"conta {r['conta']}: {r['zerados']} participantes -> {r['principal'].codigo}" for r in resumo)
                     return resposta
-    return render_template("ferramentas/transferencia_saldos.html", form=form)
+    return render_template("ferramentas/transferencia_saldos.html", form=form, formatos=ts.FORMATOS)
