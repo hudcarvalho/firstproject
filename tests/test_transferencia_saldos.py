@@ -117,3 +117,15 @@ def test_tela(client, app):
                     data={"arquivo": (BytesIO(b"nao e pdf"), "x.pdf"), "codigo": "1006"},
                     content_type="multipart/form-data")
     assert "não é um PDF" in r.get_data(as_text=True)
+
+
+def test_formato_do_historico(client):
+    txt, _ = ts.gerar(_pdf(FORNECEDORES), formato="titulo")
+    assert txt.decode("cp1252").splitlines()[0] == "1,31/12/2025,148,,132.14,1006,Transferencia de Saldo - Fornecedor a Ltda,,289554"
+    txt, _ = ts.gerar(_pdf(FORNECEDORES), formato="maiusculas")
+    assert ",TRANSFERENCIA DE SALDO - FORNECEDOR A LTDA," in txt.decode("cp1252")
+    assert "Como está no balancete" in client.get("/ferramentas/transferencia-saldos").get_data(as_text=True)
+    r = client.post("/ferramentas/transferencia-saldos",
+                    data={"arquivo": (BytesIO(_pdf(CLIENTES)), "c.pdf"), "codigo": "1006", "historico": "titulo"},
+                    content_type="multipart/form-data")
+    assert b",Transferencia de Saldo - Adriana Teste,," in r.data

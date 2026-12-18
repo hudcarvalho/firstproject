@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from io import BytesIO
 
-from .excel_txt import formatar_valor
+from .excel_txt import FORMATOS_HISTORICO, formatar_historico, formatar_valor
 
 CODIGO_PADRAO = "1006"
 HISTORICO = "TRANSFERENCIA DE SALDO - {nome}"
@@ -153,11 +153,14 @@ def principal_sugerido(participantes):
     return min(invertidos, key=lambda p: p.saldo) if invertidos else None
 
 
-def _historico(nome):
-    return HISTORICO.format(nome=nome).replace(",", ".")  # vírgula separa os campos
+FORMATOS = {**FORMATOS_HISTORICO, "manter": "Como está no balancete"}
 
 
-def montar(participantes, data, codigo=CODIGO_PADRAO, principais=None):
+def _historico(nome, formato="manter"):
+    return formatar_historico(HISTORICO.format(nome=nome), formato).replace(",", ".")  # vírgula separa os campos
+
+
+def montar(participantes, data, codigo=CODIGO_PADRAO, principais=None, formato="manter"):
     """Lançamentos por conta: [(conta, principal, [participantes zerados])] e as linhas do TXT."""
     principais = principais or {}
     contas = {}
@@ -179,7 +182,7 @@ def montar(participantes, data, codigo=CODIGO_PADRAO, principais=None):
         debitos, creditos = [], []
         for p in zerar:
             valor = formatar_valor(p.saldo)
-            hist = _historico(p.nome)
+            hist = _historico(p.nome, formato)
             if p.devedor > 0:   # saldo devedor: credita o participante e debita o principal
                 debitos.append((conta, "", valor, hist, principal.codigo))
                 creditos.append(("", conta, valor, hist, p.codigo))
@@ -194,14 +197,14 @@ def montar(participantes, data, codigo=CODIGO_PADRAO, principais=None):
     return resumo, linhas
 
 
-def gerar(conteudo, codigo=CODIGO_PADRAO, data=None, principal=None):
+def gerar(conteudo, codigo=CODIGO_PADRAO, data=None, principal=None, formato="manter"):
     """PDF do balancete -> (TXT em bytes, resumo). `principal` vale para todas as contas do balancete."""
     data_balancete, participantes = ler_balancete(conteudo)
     data = data or data_balancete
     if not data:
         raise ErroBalancete("Não encontrei a data final do balancete; informe a data do lançamento.")
     principais = {p.conta: principal for p in participantes} if principal else None
-    resumo, linhas = montar(participantes, data, codigo, principais)
+    resumo, linhas = montar(participantes, data, codigo, principais, formato)
     if not linhas:
         raise ErroBalancete("Não há saldos para transferir: todos os participantes já estão zerados.")
     texto = "".join(l + "\r\n" for l in linhas)
