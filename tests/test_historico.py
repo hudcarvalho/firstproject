@@ -103,3 +103,25 @@ def test_registra_uso_do_sistema(client, app):
     html = client.get("/historico/?acao=usou").get_data(as_text=True)
     assert "Transferir saldos de participantes" in html and "Gerou: saldos_transferencia.txt" in html
     assert "visualizou" not in html.split("<tbody>")[1]
+
+
+def test_resumo_de_uso(client, app):
+    from io import BytesIO
+
+    from app import auditoria
+    from tests.test_transferencia_saldos import CLIENTES, _pdf
+    auditoria._ultimas_visualizacoes.clear()
+    criar_usuario(app, "ellen@escritorio.com", admin=False, nome="Ellen")
+    ellen = app.test_client()
+    entrar(ellen, "ellen@escritorio.com")
+    ellen.get("/empresas")
+    ellen.post("/ferramentas/transferencia-saldos", data={"arquivo": (BytesIO(_pdf(CLIENTES)), "s.pdf"), "codigo": "1006"},
+               content_type="multipart/form-data")
+    assert ellen.get("/historico/resumo").status_code == 404  # só o dono
+    _dono(app)
+    html = client.get("/historico/resumo").get_data(as_text=True)
+    linha = html.split("<td>Ellen</td>")[1].split("</tr>")[0]
+    # dias, entradas, telas, ferramentas, downloads, alterações
+    assert [c.split(">")[1] for c in linha.split("</td>")[:6]] == ["1", "1", "1", "1", "0", "0"]
+    assert "Transferir saldos de participantes" in html and "Ellen (1)" in html
+    assert "Resumo de uso" in client.get("/historico/").get_data(as_text=True)

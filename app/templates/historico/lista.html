@@ -3,7 +3,8 @@
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
   <h1 class="h3 mb-0">Histórico de alterações e uso</h1>
-  <a class="btn btn-sm btn-outline-success" href="{{ url_for('historico.lista', formato='xlsx', **args.to_dict()) }}">Exportar Excel</a>
+  <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('historico.resumo') }}">Resumo de uso</a>
+  <a class="btn btn-sm btn-outline-success" href="{{ url_for('historico.lista', formato='xlsx', **args.to_dict()) }}">Exportar Excel</a></div>
 </div>
 <p class="small text-muted">Quem criou, alterou ou apagou cada informação, quando entrou no sistema, quais telas abriu (uma vez a cada 15 minutos por tela), quais ferramentas usou e quais arquivos baixou. Esta tela é visível só para você.</p>
 

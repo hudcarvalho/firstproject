@@ -78,3 +78,50 @@ def _excel(registros):
     buf.seek(0)
     return send_file(buf, as_attachment=True, download_name=f"historico_{date.today():%Y-%m-%d}.xlsx",
                      mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+
+@bp.route("/resumo")
+def resumo():
+    """Resumo de uso por pessoa no período (padrão: mês atual)."""
+    from sqlalchemy import func
+
+    hoje = date.today()
+    de = _data("de") or hoje.replace(day=1)
+    ate = _data("ate") or hoje
+    inicio = datetime.combine(de, datetime.min.time())
+    fim = datetime.combine(ate + timedelta(days=1), datetime.min.time())
+    R = RegistroAlteracao
+    base = db.session.query(R).filter(R.quando >= inicio, R.quando < fim, R.usuario_id.isnot(None))
+
+    pessoas = {}
+    for uid, nome, acao, qtd, ultimo in (base.with_entities(R.usuario_id, func.max(R.usuario_nome), R.acao,
+                                                            func.count(), func.max(R.quando))
+                                         .group_by(R.usuario_id, R.acao)):
+        p = pessoas.setdefault(uid, {"nome": nome, "entrou": 0, "visualizou": 0, "usou": 0, "exportou": 0,
+                                     "alteracoes": 0, "ultimo": ultimo, "dias": 0})
+        chave = acao if acao in ("entrou", "visualizou", "usou", "exportou") else "alteracoes"
+        p[chave] += qtd
+        p["ultimo"] = max(p["ultimo"], ultimo)
+    for uid, quando in base.with_entities(R.usuario_id, R.quando):
+        pessoas[uid].setdefault("_dias", set()).add(quando.date())
+    for p in pessoas.values():
+        p["dias"] = len(p.pop("_dias", ()))
+    linhas = sorted(pessoas.values(), key=lambda p: (-(p["visualizou"] + p["usou"] + p["exportou"] + p["alteracoes"]),
+                                                     p["nome"] or ""))
+
+    def por_tipo(acao, limite=None):
+        q = (base.filter(R.acao == acao).with_entities(R.tipo, R.usuario_nome, func.count())
+             .group_by(R.tipo, R.usuario_nome))
+        tabela = {}
+        for tipo, nome, qtd in q:
+            t = tabela.setdefault(tipo, {"tipo": tipo, "total": 0, "pessoas": {}})
+            t["total"] += qtd
+            t["pessoas"][nome] = t["pessoas"].get(nome, 0) + qtd
+        itens = sorted(tabela.values(), key=lambda t: -t["total"])
+        for t in itens:
+            t["pessoas"] = sorted(t["pessoas"].items(), key=lambda x: -x[1])
+        return itens[:limite] if limite else itens
+
+    return render_template("historico/resumo.html", linhas=linhas, de=de, ate=ate,
+                           ferramentas=por_tipo("usou"), telas=por_tipo("visualizou", 20),
+                           alteracoes=por_tipo("alterou", 15))
