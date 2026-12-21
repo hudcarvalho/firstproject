@@ -161,6 +161,8 @@ def create_app(config=None):
     registrar_comandos(app)
 
     _comprimir_respostas(app)
+    from .auditoria import registrar_uso
+    app.after_request(registrar_uso)  # registrado depois da compressão: roda antes dela
 
     # Para rodar "flask db ..." sem mexer no banco antes.
     if os.environ.get("CONTROLE_SKIP_DB_INIT") != "1":
