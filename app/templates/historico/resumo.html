@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Resumo de uso{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h1 class="h3 mb-0">Resumo de uso</h1>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('historico.lista') }}">Ver histórico detalhado</a>
+</div>
+<p class="small text-muted">Quanto cada pessoa usou o sistema no período. Telas abertas contam uma vez a cada 15 minutos por tela.
+  Esta tela é visível só para você.</p>
+
+<form method="get" class="d-flex flex-wrap align-items-end gap-2 mb-3 small">
+  <div><label class="form-label mb-0" for="f-de">De</label>
+    <input type="date" class="form-control form-control-sm" name="de" id="f-de" value="{{ de.isoformat() }}"></div>
+  <div><label class="form-label mb-0" for="f-ate">Até</label>
+    <input type="date" class="form-control form-control-sm" name="ate" id="f-ate" value="{{ ate.isoformat() }}"></div>
+  <button class="btn btn-sm btn-primary">Filtrar</button>
+  <a class="btn btn-sm btn-link" href="{{ url_for('historico.resumo') }}">Mês atual</a>
+</form>
+
+<div class="card mb-4"><div class="table-responsive">
+<table class="table table-sm align-middle mb-0">
+  <thead class="table-light"><tr><th>Pessoa</th><th class="text-end">Dias com uso</th><th class="text-end">Entradas</th>
+    <th class="text-end">Telas abertas</th><th class="text-end">Ferramentas usadas</th><th class="text-end">Arquivos baixados</th>
+    <th class="text-end">Lançamentos/alterações</th><th>Último uso</th></tr></thead>
+  <tbody>
+  {% for p in linhas %}
+    <tr><td>{{ p.nome or '—' }}</td><td class="text-end">{{ p.dias }}</td><td class="text-end">{{ p.entrou }}</td>
+      <td class="text-end">{{ p.visualizou }}</td><td class="text-end">{{ p.usou }}</td><td class="text-end">{{ p.exportou }}</td>
+      <td class="text-end">{{ p.alteracoes }}</td><td class="small text-nowrap">{{ p.ultimo.strftime('%d/%m/%Y %H:%M') }}</td></tr>
+  {% else %}
+    <tr><td colspan="8" class="text-center text-muted py-4">Nenhum uso registrado no período.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div></div>
+
+<div class="row g-4">
+  {% for titulo, itens, vazio in (("Ferramentas", ferramentas, "Nenhuma ferramenta usada no período."),
+                                  ("Telas mais abertas", telas, "Nenhuma tela aberta registrada no período."),
+                                  ("O que mais foi alterado", alteracoes, "Nenhuma alteração no período.")) %}
+  <div class="col-lg-4">
+    <h2 class="h6">{{ titulo }}</h2>
+    <div class="card"><ul class="list-group list-group-flush small">
+      {% for t in itens %}
+      <li class="list-group-item"><div class="d-flex justify-content-between"><strong>{{ t.tipo }}</strong><span>{{ t.total }}</span></div>
+        <div class="text-muted">{% for nome, qtd in t.pessoas %}{{ nome }} ({{ qtd }}){{ ', ' if not loop.last }}{% endfor %}</div></li>
+      {% else %}
+      <li class="list-group-item text-muted">{{ vazio }}</li>
+      {% endfor %}
+    </ul></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
