@@ -2,10 +2,10 @@
 {% block title %}Histórico de alterações{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-  <h1 class="h3 mb-0">Histórico de alterações</h1>
+  <h1 class="h3 mb-0">Histórico de alterações e uso</h1>
   <a class="btn btn-sm btn-outline-success" href="{{ url_for('historico.lista', formato='xlsx', **args.to_dict()) }}">Exportar Excel</a>
 </div>
-<p class="small text-muted">Quem criou, alterou ou apagou cada informação, e quando entrou no sistema. Esta tela é visível só para você.</p>
+<p class="small text-muted">Quem criou, alterou ou apagou cada informação, quando entrou no sistema, quais telas abriu (uma vez a cada 15 minutos por tela), quais ferramentas usou e quais arquivos baixou. Esta tela é visível só para você.</p>
 
 <form method="get" class="d-flex flex-wrap align-items-end gap-2 mb-3 small" id="filtros-historico">
   <div style="min-width: 200px"><label class="form-label mb-0" for="f-usuario">Usuário</label>
@@ -18,6 +18,8 @@
       <option value="">Todas</option>
       <option value="criou">Criou</option><option value="alterou">Alterou</option>
       <option value="apagou">Apagou</option><option value="entrou">Entrou no sistema</option>
+      <option value="visualizou">Visualizou</option><option value="usou">Usou ferramenta</option>
+      <option value="exportou">Exportou arquivo</option>
     </select></div>
   <div><label class="form-label mb-0" for="f-empresa">Empresa</label>
     <input class="form-control form-control-sm" name="empresa" id="f-empresa" value="{{ args.get('empresa', '') }}" placeholder="Nome da empresa"></div>
@@ -38,7 +40,7 @@
     <tr>
       <td class="text-nowrap small">{{ r.quando.strftime('%d/%m/%Y %H:%M') }}</td>
       <td class="text-nowrap">{{ r.usuario_nome or '—' }}</td>
-      <td><span class="badge {{ {'criou': 'text-bg-success', 'alterou': 'text-bg-primary', 'apagou': 'text-bg-danger'}.get(r.acao, 'text-bg-secondary') }}">{{ {'entrou': 'entrou'}.get(r.acao, r.acao) }}</span></td>
+      <td><span class="badge {{ {'criou': 'text-bg-success', 'alterou': 'text-bg-primary', 'apagou': 'text-bg-danger', 'visualizou': 'text-bg-light border', 'usou': 'text-bg-info', 'exportou': 'text-bg-warning'}.get(r.acao, 'text-bg-secondary') }}">{{ {'entrou': 'entrou'}.get(r.acao, r.acao) }}</span></td>
       <td class="small">{{ r.tipo }}</td>
       <td class="small">{% if r.empresa_id %}<a href="{{ url_for('main.empresa_detalhe', id=r.empresa_id) }}">{{ r.empresa_nome }}</a>{% else %}{{ r.empresa_nome or '' }}{% endif %}</td>
       <td class="small" style="white-space: pre-line">{{ r.detalhes or '' }}</td>

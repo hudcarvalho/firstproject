@@ -29,7 +29,7 @@ def _consulta():
     usuarios = [int(x) for x in a.get("usuario", "").split(",") if x.isdigit()]
     if usuarios:
         q = q.filter(RegistroAlteracao.usuario_id.in_(usuarios))
-    acoes = [x for x in a.get("acao", "").split(",") if x in ("criou", "alterou", "apagou", "entrou")]
+    acoes = [x for x in a.get("acao", "").split(",") if x in ("criou", "alterou", "apagou", "entrou", "visualizou", "usou", "exportou")]
     if acoes:
         q = q.filter(RegistroAlteracao.acao.in_(acoes))
     if (empresa := (a.get("empresa") or "").strip()):

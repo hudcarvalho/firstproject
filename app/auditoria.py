@@ -3,6 +3,7 @@
 Funciona sozinho a cada gravação no banco (evento after_flush do SQLAlchemy), então vale para
 todas as telas. Só o dono do sistema (Usuario.dono) vê o histórico.
 """
+import re
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -167,3 +168,111 @@ def registrar_entrada(usuario):
 def ativar():
     if not event.contains(Session, "after_flush", _ao_gravar):
         event.listen(Session, "after_flush", _ao_gravar)
+
+
+# ---------------------------------------------------------------- uso do sistema (visualizações, ferramentas, downloads)
+
+ACOES_USO = ("visualizou", "usou", "exportou")
+JANELA_VISUALIZACAO = 15 * 60  # a mesma página aberta de novo nesse intervalo não gera outro registro
+_ultimas_visualizacoes = {}
+_TITULO = re.compile(rb"<title>\s*(.*?)\s*</title>", re.S | re.I)
+_FERRAMENTAS = {"ferramentas.pdf_excel": "Converter PDF em Excel", "ferramentas.excel_txt": "Converter Excel em TXT",
+                "ferramentas.ecf_lalur": "Exportar LALUR para ECF",
+                "ferramentas.transferencia_saldos": "Transferir saldos de participantes"}
+# telas de uma empresa: o id da rota é o da empresa
+_TELAS_DA_EMPRESA = ("main.empresa_", "distribuicao.empresa", "lalur.empresa", "lalur.periodo", "lalur.exportar")
+
+
+def _titulo(resposta):
+    import html
+    m_ = _TITULO.search(resposta.get_data()[:4000])
+    if not m_:
+        return None
+    texto = html.unescape(m_[1].decode("utf-8", "replace"))
+    texto = re.sub(r"\s+", " ", texto.split(" · Escritório Contábil")[0]).strip()
+    return texto[:60] or None
+
+
+def _nome_download(resposta):
+    cd = resposta.headers.get("Content-Disposition", "")
+    m_ = re.search(r"filename\*=UTF-8''([^;]+)", cd) or re.search(r'filename="?([^";]+)"?', cd)
+    if not m_:
+        return None
+    from urllib.parse import unquote
+    return unquote(m_[1])
+
+
+def _empresa_da_requisicao():
+    from flask import request
+    eid = None
+    if request.endpoint and request.endpoint.startswith(_TELAS_DA_EMPRESA):
+        eid = (request.view_args or {}).get("id")
+    if eid is None and request.method == "POST":
+        eid = request.form.get("empresa", type=int)
+    if not eid:
+        return None, None
+    with m.db.session.no_autoflush:
+        e = m.db.session.get(m.Empresa, eid)
+    return (e.id, e.razao_social) if e else (None, None)
+
+
+def _resultado_ferramenta(resposta):
+    from flask import session
+    nome = _nome_download(resposta)
+    if nome:
+        return f"Gerou: {nome}"
+    from flask.globals import request_ctx
+    # mensagens já exibidas na página ficam guardadas na requisição; as ainda não exibidas, na sessão
+    flashes = list(getattr(request_ctx, "flashes", None) or []) + list(session.get("_flashes", []))
+    erros = [msg for cat, msg in flashes if cat in ("danger", "warning")]
+    return "Sem arquivo gerado" + (f" — {erros[-1]}" if erros else "")
+
+
+def registrar_uso(resposta):
+    """after_request: páginas abertas (visualizou), ferramentas usadas (usou) e arquivos baixados (exportou)."""
+    import time
+
+    from flask import request
+    from flask_login import current_user
+    try:
+        if not current_user.is_authenticated or not request.endpoint or request.endpoint == "static" \
+                or request.endpoint.startswith("historico.") or resposta.status_code >= 400:
+            return resposta
+        anexo = "attachment" in resposta.headers.get("Content-Disposition", "")
+        detalhes = []
+        if request.endpoint in _FERRAMENTAS and request.method == "POST":
+            acao, tipo = "usou", _FERRAMENTAS[request.endpoint]
+            arquivos = [f.filename for campo in request.files for f in request.files.getlist(campo) if f.filename]
+            if arquivos:
+                detalhes.append("Arquivo enviado: " + ", ".join(arquivos[:10])
+                                + (f" e mais {len(arquivos) - 10}" if len(arquivos) > 10 else ""))
+            detalhes.append(_resultado_ferramenta(resposta))
+        elif anexo:
+            acao, tipo = "exportou", "Arquivo baixado"
+            detalhes.append(_nome_download(resposta) or request.path)
+        elif request.method == "GET" and resposta.status_code == 200 and resposta.mimetype == "text/html" \
+                and not resposta.direct_passthrough:
+            chave = (current_user.id, request.path)
+            agora_s = time.monotonic()
+            if agora_s - _ultimas_visualizacoes.get(chave, -JANELA_VISUALIZACAO) < JANELA_VISUALIZACAO:
+                return resposta
+            if len(_ultimas_visualizacoes) > 5000:
+                _ultimas_visualizacoes.clear()
+            _ultimas_visualizacoes[chave] = agora_s
+            acao, tipo = "visualizou", _titulo(resposta) or request.path
+        else:
+            return resposta
+        sessao = m.db.session
+        if sessao.new or sessao.dirty or sessao.deleted:
+            return resposta  # a tela deixou algo sem gravar: não grava junto
+        empresa_id, empresa_nome = _empresa_da_requisicao()
+        sessao.execute(m.RegistroAlteracao.__table__.insert(), [{
+            "quando": datetime.now().replace(microsecond=0), "usuario_id": current_user.id,
+            "usuario_nome": current_user.nome, "acao": acao, "tipo": tipo[:60], "objeto_id": None,
+            "empresa_id": empresa_id, "empresa_nome": empresa_nome, "detalhes": "\n".join(detalhes) or None}])
+        sessao.commit()
+    except Exception:  # noqa: BLE001 - o registro de uso nunca derruba a página
+        from flask import current_app
+        m.db.session.rollback()
+        current_app.logger.exception("Falha ao registrar o uso")
+    return resposta

@@ -72,3 +72,34 @@ def test_horario_de_brasilia(client, app):
     agora_brasilia = datetime.now(timezone.utc) - timedelta(hours=3)  # Brasília não tem horário de verão
     assert abs((datetime.now() - agora_brasilia.replace(tzinfo=None)).total_seconds()) < 120
     assert time.strftime("%z") == "-0300"
+
+
+def test_registra_uso_do_sistema(client, app):
+    from io import BytesIO
+
+    from app import auditoria
+    from tests.test_transferencia_saldos import CLIENTES, _pdf
+    auditoria._ultimas_visualizacoes.clear()
+    eid = _cadastrar(client, app)
+    client.get(f"/empresas/{eid}")
+    client.get(f"/empresas/{eid}")  # de novo em seguida: não repete o registro
+    client.post("/ferramentas/transferencia-saldos",
+                data={"arquivo": (BytesIO(_pdf(CLIENTES)), "saldos.pdf"), "codigo": "1006"},
+                content_type="multipart/form-data")
+    client.post("/ferramentas/transferencia-saldos",
+                data={"arquivo": (BytesIO(b"x"), "errado.pdf"), "codigo": "1006"}, content_type="multipart/form-data")
+    assert "attachment" in client.post("/empresas/exportar").headers.get("Content-Disposition", "")
+    with app.app_context():
+        regs = RegistroAlteracao.query.order_by(RegistroAlteracao.id).all()
+        vis = [r for r in regs if r.acao == "visualizou" and r.empresa_id == eid]
+        assert len(vis) == 1 and vis[0].tipo == "ACME Ltda" and vis[0].usuario_nome == "Admin"
+        assert [r.tipo for r in regs if r.acao == "exportou"] == ["Arquivo baixado"]
+        usou = [r for r in regs if r.acao == "usou"]
+        assert [r.tipo for r in usou] == ["Transferir saldos de participantes"] * 2
+        assert usou[0].detalhes == "Arquivo enviado: saldos.pdf\nGerou: saldos_transferencia.txt"
+        assert usou[1].detalhes.startswith("Arquivo enviado: errado.pdf\nSem arquivo gerado — O arquivo escolhido não é um PDF")
+    # o histórico filtra pelas novas ações
+    _dono(app)
+    html = client.get("/historico/?acao=usou").get_data(as_text=True)
+    assert "Transferir saldos de participantes" in html and "Gerou: saldos_transferencia.txt" in html
+    assert "visualizou" not in html.split("<tbody>")[1]
