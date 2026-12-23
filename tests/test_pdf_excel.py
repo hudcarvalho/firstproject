@@ -117,6 +117,8 @@ def _pdf_extrato_itau():
         t(396, y, ent, 8, alinhar="direita")
         t(458, y, sai, 8, alinhar="direita")
         t(549, y, saldo, 8, alinhar="direita")
+    t(208, y + 24, "totalizador de aplicações automáticas entrada R$ saída R$", 8)
+    t(208, y + 36, "na conta corrente (1) 1.000,00 1.499,00-", 8)
     doc.nova_pagina()
     t(40, 40, "CDB e Renda Fixa", 9)
     t(40, 60, "CDB-DI 15/02/22 15/02/27 10.000,00 100,00% DI 12.000,00 11.500,00", 8)
@@ -128,22 +130,29 @@ def test_extrato_itau_organizado(client):
     r = client.post("/ferramentas/pdf-excel", data={"arquivo": (BytesIO(_pdf_extrato_itau()), "extrato.pdf")},
                     content_type="multipart/form-data")
     wb = load_workbook(BytesIO(r.data))
-    assert wb.sheetnames == ["Resumo", "Extrato", "Investimentos CDB"]
+    assert wb.sheetnames == ["Resumo", "Extrato", "Investimentos CDB", "Aplic Aut Mais"]
     ext = wb["Extrato"]
     assert ext["A1"].value == "EMPRESA FICTICIA LTDA — Itaú ag. 1234 c/c 12345-6"
-    linhas = [tuple(c.value for c in ext[r][:9]) for r in range(6, 9)]
-    # as linhas internas da aplicação automática ficam de fora
+    linhas = [tuple(c.value for c in ext[r][:9]) for r in range(6, 11)]
+    # resgates e aplicações automáticas entram como no PDF
     assert [l[1:6] for l in linhas] == [
         ("Sispag CLIENTE XPTO", "CLIENTE XPTO", "Recebimento Sispag", 2000, None),
         ("BOLETO PAGO FORNECEDOR", "FORNECEDOR", "Boletos/contas pagas", None, 500),
+        ("Apl Aplic Aut Mais", None, "Aplicação automática", None, 1499),
         ("PIX ENVIADO JOAO SILVA", "JOAO SILVA", "PIX enviado", None, 1000),
+        ("Res Aplic Aut Mais", None, "Resgate aplicação automática", 1000, None),
     ]
-    # saldo do banco no fim do dia = aplicação automática + conta corrente, com conferência
-    assert linhas[1][7] == 2500 and linhas[2][7] == 1500 and linhas[0][7] is None
-    assert linhas[2][6] == "=G7+E8-F8" and linhas[2][8].startswith("=IF(ROUND(G8-H8,2)=0")
-    assert ext["B9"].value == "TOTAIS DO MÊS" and ext["E9"].value == "=SUM(E6:E8)"
+    # saldo da conta corrente (saldo anterior 1.000 do resumo menos 1.000 da aplicação), conferido no fim do dia
+    assert ext["G5"].value == 0
+    assert linhas[2][7] == 1 and linhas[4][7] == 1 and linhas[0][7] is None
+    assert linhas[4][6] == "=G9+E10-F10" and linhas[4][8].startswith("=IF(ROUND(G10-H10,2)=0")
+    assert ext["B11"].value == "TOTAIS DO MÊS" and ext["E11"].value == "=SUM(E6:E10)"
     res = wb["Resumo"]
-    assert [res.cell(i, 3).value for i in range(4, 8)] == [1000, 2000, 1500, 1500]
+    # banco: entradas e saídas do resumo + totalizador de aplicações automáticas; saldos da conta corrente
+    assert [res.cell(i, 3).value for i in range(4, 8)] == [0, 3000, 2999, 1]
+    apl = wb["Aplic Aut Mais"]
+    assert [(c[1].value, c[2].value) for c in apl.iter_rows(min_row=5)] == [("SALDO APLIC AUT MAIS", 2499),
+                                                                             ("SALDO APLIC AUT MAIS", 1499)]
     assert res["A13"].value == "Recebimento Sispag" and res["B13"].value.startswith("=SUMIFS(")
     inv = wb["Investimentos CDB"]
     assert [c.value for c in inv[4]][:7][3:] == [10000, 1, 12000, 11500]

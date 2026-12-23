@@ -7,8 +7,10 @@ Gera as abas:
   no fim de cada dia, o saldo do banco (conta corrente + aplicação automática) com "Confere";
 - Investimentos CDB: carteira de CDB e renda fixa com rendimento e IR/IOF estimado.
 
-As linhas internas da aplicação automática (Res/Apl Aplic Aut, SALDO APLIC AUT) não entram como
-movimento: servem só para conferir o saldo do fim do dia.
+Resgates e aplicações automáticas (Res/Apl Aplic Aut Mais) entram como lançamentos, como no PDF; o saldo
+da planilha é o da conta corrente e os saldos diários da aplicação (SALDO APLIC AUT MAIS) vão para uma aba
+própria. Os totais do banco conferidos no Resumo somam o "totalizador de aplicações automáticas" (que o Itaú
+deixa fora do resumo da 1ª página).
 """
 import re
 from datetime import date, datetime
@@ -81,6 +83,10 @@ def _tipo(hist, entrada, debitos_automaticos):
         return "Aplicação em CDB"
     if h.startswith("RESGATE CDB") or h.startswith("RESG CDB"):
         return "Resgate de CDB"
+    if h.startswith("RES APLIC AUT"):
+        return "Resgate aplicação automática"
+    if h.startswith("APL APLIC AUT"):
+        return "Aplicação automática"
     if h.startswith("REND PAGO APLIC"):
         return "Rendimento aplicação automática"
     if h.startswith("MOV TIT COB") or "COBRANCA" in h:
@@ -146,7 +152,10 @@ def ler(pdf):
 
     # movimentação
     dia = None
+    saldo_cc_final = None
     saldo_aplic = None
+    aplic_inicial = None
+    resgatado = aplicado = Decimal("0")  # resgates/aplicações automáticas antes do 1º saldo da aplicação
     saldo_cc = Decimal("0")
     viu_saldo_no_dia = False
     fim = False
@@ -154,8 +163,7 @@ def ler(pdf):
 
     def fechar_dia():
         if dia is not None and viu_saldo_no_dia and movimentos_do_dia:
-            movimentos_do_dia[-1].saldo_banco = (saldo_aplic or Decimal("0")) + saldo_cc \
-                if ex.tem_aplicacao_automatica else saldo_cc
+            movimentos_do_dia[-1].saldo_banco = saldo_cc
 
     for page in pdf.pages:
         if fim:
@@ -209,26 +217,36 @@ def ler(pdf):
                 ex.tem_aplicacao_automatica = True
                 v = saldo_col if saldo_col is not None else next((v for _, v in valores), None)
                 if v is not None:
+                    if aplic_inicial is None:
+                        aplic_inicial = v + resgatado - aplicado
                     saldo_aplic = v
-                    viu_saldo_no_dia = True
+                    if ex.saldos_invest and ex.saldos_invest[-1][0] == dia:
+                        ex.saldos_invest[-1] = (dia, historico, v)
+                    else:
+                        ex.saldos_invest.append((dia, historico, v))
                 continue
             if h.startswith("SALDO EM C/C") or h.startswith("SALDO DO DIA") or h.startswith("SDO CTA"):
                 if saldo_col is not None:
                     saldo_cc = saldo_col
                     viu_saldo_no_dia = True
+                    if h.startswith("SALDO EM C/C"):
+                        saldo_cc_final = saldo_col
                 continue
             if saldo_col is not None:
                 saldo_cc = saldo_col
                 viu_saldo_no_dia = True
             if h.startswith("RES APLIC AUT") or h.startswith("APL APLIC AUT"):
                 ex.tem_aplicacao_automatica = True
-                continue
             entrada = next((v for c, v in valores if c == "entradas"), None)
             saida = next((v for c, v in valores if c == "saidas"), None)
             if entrada is None and saida is None:
                 continue
             if saida is not None:
                 saida = abs(saida)
+            if aplic_inicial is None and h.startswith("RES APLIC AUT"):
+                resgatado += entrada or saida or 0
+            elif aplic_inicial is None and h.startswith("APL APLIC AUT"):
+                aplicado += saida or entrada or 0
             mov = Movimento(dia, historico, entrada, saida)
             mov.favorecido = _favorecido(historico)
             mov.tipo = _tipo(historico, entrada, debitos_automaticos)
@@ -238,7 +256,23 @@ def ler(pdf):
     if ex.inicio and ex.saldo_anterior is not None:
         ex.inicio = ex.inicio.replace(day=1)
     if ex.tem_aplicacao_automatica:
-        ex.nota_saldo = "saldo = conta corrente + aplicação automática Aplic Aut Mais"
+        # o resumo do banco é conta corrente + aplicação; a planilha mostra a conta corrente, como no extrato
+        if aplic_inicial is not None and ex.saldo_anterior is not None:
+            ex.saldo_anterior -= aplic_inicial
+        if saldo_cc_final is not None:
+            ex.saldo_final = saldo_cc_final
+        texto = "\n".join(p.extract_text() or "" for p in pdf.pages)
+        m = re.search(r"na conta corrente \(1\)\s+(-?[\d.]+,\d{2}-?)\s+(-?[\d.]+,\d{2}-?)", texto)
+        if m:
+            if ex.total_entradas is not None:
+                ex.total_entradas += abs(_valor(m[1]))
+            if ex.total_saidas is not None:
+                ex.total_saidas += abs(_valor(m[2]))
+        ex.nota_saldo = "saldo da conta corrente; resgates e aplicações automáticas Aplic Aut Mais como no extrato"
+        ex.origem_resumo = ("na 1ª página do extrato (saldos da conta corrente; entradas e saídas somadas ao "
+                            "totalizador de aplicações automáticas)")
+        ex.titulo_invest = "Aplic Aut Mais"
+        ex.descricao_invest = "Saldo diário da aplicação automática Aplic Aut Mais (fora do saldo da conta corrente)."
 
     # carteira de CDB / renda fixa
     for page in pdf.pages:
